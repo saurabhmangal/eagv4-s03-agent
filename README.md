@@ -7,7 +7,7 @@ Build an **agentic** app or Chrome plug-in (A1 = plain plug-in, A2 = + LLM, A3 =
 - Submit: **YouTube video + GitHub link**.
 
 ## Contents
-- `agent.py` – my agent: Gemini (or `--mock`) + tools `calculate`, `web_search` (Wikipedia), `get_page_extract`. Rejects answers before 2 tool uses.
+- `topic_scout.py` – my agent: Gemini (or `--mock`) + tools `calculate`, `web_search` (Wikipedia), `get_page_extract`. Rejects answers before 2 tool uses.
 - `practice/` – class demo code (01–12): code.interact, pdb, async, LLM calls, full agent loop, Ollama variant.
 
 ## Run
