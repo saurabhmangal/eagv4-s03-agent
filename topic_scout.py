@@ -10,7 +10,7 @@ Before running:
   pip install google-genai python-dotenv
   .env next to this script:
     GEMINI_API_KEY=your-key-here
-    GEMINI_MODEL=gemini-3.1-flash-lite-preview
+    GEMINI_MODEL=gemini-3.1-flash-lite
     GITHUB_TOKEN=optional (raises GitHub rate limits)
 
 Run:
@@ -43,7 +43,7 @@ if not MOCK and not CLAUDE:
 
     load_dotenv()
     GEMINI_API_KEY = os.getenv("GEMINI_API_KEY")
-    GEMINI_MODEL = os.getenv("GEMINI_MODEL", "gemini-3.1-flash-lite-preview")
+    GEMINI_MODEL = os.getenv("GEMINI_MODEL", "gemini-3.1-flash-lite")
     if not GEMINI_API_KEY:
         raise RuntimeError("GEMINI_API_KEY not set. Create a .env file with GEMINI_API_KEY=...")
     client = genai.Client(api_key=GEMINI_API_KEY)
