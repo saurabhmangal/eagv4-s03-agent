@@ -1,23 +1,30 @@
-# EAG V4 – Session 3: Agentic AI
+# EAG V4 - Session 3: GitHub Topic Scout Agent
 
-## Assignment (from class transcript, 2026-12-19)
-Build an **agentic** app or Chrome plug-in (A1 = plain plug-in, A2 = + LLM, A3 = agent with tools).
-- The agent must do something an LLM can't alone: exact maths, live data, or multi-step research.
-- The LLM must run **in a loop, at least 3 iterations** before answering (otherwise score = 0).
-- Submit: **YouTube video + GitHub link**.
+## Assignment (from class, 2026-12-19)
+Build an **agentic** app/plug-in: it must do what an LLM can't alone (live data, exact maths, multi-step research),
+and the LLM must run **in a loop at least 3 times** before answering (fewer = score 0). Submit YouTube video + GitHub link.
 
-## Contents
-- `topic_scout.py` – my agent: Gemini (or `--mock`) + tools `calculate`, `web_search` (Wikipedia), `get_page_extract`. Rejects answers before 2 tool uses.
-- `practice/` – class demo code (01–12): code.interact, pdb, async, LLM calls, full agent loop, Ollama variant.
+## What this is
+`topic_scout.py` - give it one or more topics ("AI agents", "MCP servers"). The agent loops:
+1. `search_repos(topic)` - top GitHub repos (live GitHub API)
+2. `get_repo_stats(repo)` - stars, forks, age, days since last push
+3. `calculate(expr)` - `growth_score = (stars / (age_days/30)) / (1 + days_since_push/30)`
+4. ranks repos per topic and overall, recommends what to learn from.
+
+Same pattern as class demo `10_full_agent.py`: system prompt + tool registry + JSON parser + agent loop (messages = working memory).
 
 ## Run
 ```
 pip install -r requirements.txt
-cp .env.example .env   # add GEMINI_API_KEY
-python agent.py "Find the capital of Bhutan, its population, then compute population * 0.059"
-python agent.py --mock   # offline scripted LLM, shows the loop
+cp .env.example .env                  # add GEMINI_API_KEY (and optional GITHUB_TOKEN)
+python topic_scout.py "AI agents" "MCP servers"            # Gemini
+python topic_scout.py --claude "AI agents" "MCP servers"   # Claude Code CLI as the LLM, no key
+python topic_scout.py --mock "AI agents"                   # scripted LLM, offline loop demo
 ```
-Example loop: search -> page extract -> calculator -> answer (4 iterations).
 
-## Key ideas from class
-LLM = closed-book; agent = LLM + tools + loop. Loop: prompt -> LLM JSON -> run tool -> append result -> repeat until `{"answer": ...}`. Guard with `max_iterations`, tolerant JSON parsing, and unknown-tool errors fed back to the model.
+## Proof of loop
+`demo/sample_run_claude_cli.txt` - real run, 2 topics, **16 iterations** (search -> stats -> calculate per repo -> final ranking).
+
+## Repo layout
+- `topic_scout.py` - the assignment
+- `practice/` - class demo code 01-12

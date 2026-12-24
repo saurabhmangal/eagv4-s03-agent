@@ -1,0 +1,90 @@
+
+============================================================
+  SESSION 3 ASSIGNMENT: GITHUB TOPIC SCOUT AGENT
+============================================================
+
+============================================================
+  User: Scout these GitHub topics and tell me which repo to learn from: "AI agents", "MCP servers"
+============================================================
+
+--- Iteration 1 ---
+LLM: {"tool_name": "search_repos", "tool_arguments": {"topic": "AI agents"}}
+→ Calling tool: search_repos({'topic': 'AI agents'})
+→ Result: {"topic": "AI agents", "repos": ["obra/superpowers", "NousResearch/hermes-agent", "firecrawl/firecrawl"]}
+
+--- Iteration 2 ---
+LLM: {"tool_name": "get_repo_stats", "tool_arguments": {"full_name": "obra/superpowers"}}
+→ Calling tool: get_repo_stats({'full_name': 'obra/superpowers'})
+→ Result: {"repo": "obra/superpowers", "stars": 343117, "forks": 30376, "age_days": 440, "days_since_push": 0, "description": "An agentic skills framework & software development methodology that works."}
+
+--- Iteration 3 ---
+LLM: {"tool_name": "get_repo_stats", "tool_arguments": {"full_name": "NousResearch/hermes-agent"}}
+→ Calling tool: get_repo_stats({'full_name': 'NousResearch/hermes-agent'})
+→ Result: {"repo": "NousResearch/hermes-agent", "stars": 275862, "forks": 63228, "age_days": 519, "days_since_push": 0, "description": "The agent that grows with you"}
+
+--- Iteration 4 ---
+LLM: {"tool_name": "get_repo_stats", "tool_arguments": {"full_name": "firecrawl/firecrawl"}}
+→ Calling tool: get_repo_stats({'full_name': 'firecrawl/firecrawl'})
+→ Result: {"repo": "firecrawl/firecrawl", "stars": 223606, "forks": 11663, "age_days": 982, "days_since_push": 0, "description": "Firecrawl is the knowledge infrastructure to make your agents smarter. It connects your agents to the web, and to Alexandria, our library of everythin"}
+
+--- Iteration 5 ---
+LLM: {"tool_name": "calculate", "tool_arguments": {"expression": "(343117 / (440 / 30)) / (1 + 0 / 30)"}}
+→ Calling tool: calculate({'expression': '(343117 / (440 / 30)) / (1 + 0 / 30)'})
+→ Result: {"result": "23394.34090909091"}
+
+--- Iteration 6 ---
+LLM: {"tool_name": "calculate", "tool_arguments": {"expression": "(275862 / (519 / 30)) / (1 + 0 / 30)"}}
+→ Calling tool: calculate({'expression': '(275862 / (519 / 30)) / (1 + 0 / 30)'})
+→ Result: {"result": "15945.78034682081"}
+
+--- Iteration 7 ---
+LLM: {"tool_name": "get_repo_stats", "tool_arguments": {"full_name": "firecrawl/firecrawl"}}
+→ Calling tool: get_repo_stats({'full_name': 'firecrawl/firecrawl'})
+→ Result: {"repo": "firecrawl/firecrawl", "stars": 223606, "forks": 11663, "age_days": 982, "days_since_push": 0, "description": "Firecrawl is the knowledge infrastructure to make your agents smarter. It connects your agents to the web, and to Alexandria, our library of everythin"}
+
+--- Iteration 8 ---
+LLM: {"tool_name": "calculate", "tool_arguments": {"expression": "(223606 / (982 / 30)) / (1 + 0 / 30)"}}
+→ Calling tool: calculate({'expression': '(223606 / (982 / 30)) / (1 + 0 / 30)'})
+→ Result: {"result": "6831.140529531568"}
+
+--- Iteration 9 ---
+LLM: {"tool_name": "search_repos", "tool_arguments": {"topic": "MCP servers"}}
+→ Calling tool: search_repos({'topic': 'MCP servers'})
+→ Result: {"topic": "MCP servers", "repos": ["punkpeye/awesome-mcp-servers", "koala73/worldmonitor", "headroomlabs-ai/headroom"]}
+
+--- Iteration 10 ---
+LLM: {"tool_name": "get_repo_stats", "tool_arguments": {"full_name": "punkpeye/awesome-mcp-servers"}}
+→ Calling tool: get_repo_stats({'full_name': 'punkpeye/awesome-mcp-servers'})
+→ Result: {"repo": "punkpeye/awesome-mcp-servers", "stars": 99545, "forks": 23692, "age_days": 754, "days_since_push": 1, "description": "A collection of MCP servers."}
+
+--- Iteration 11 ---
+LLM: {"tool_name": "calculate", "tool_arguments": {"expression": "(99545 / (754 / 30)) / (1 + 1 / 30)"}}
+→ Calling tool: calculate({'expression': '(99545 / (754 / 30)) / (1 + 1 / 30)'})
+→ Result: {"result": "3832.912637973817"}
+
+--- Iteration 12 ---
+LLM: {"tool_name": "get_repo_stats", "tool_arguments": {"full_name": "koala73/worldmonitor"}}
+→ Calling tool: get_repo_stats({'full_name': 'koala73/worldmonitor'})
+→ Result: {"repo": "koala73/worldmonitor", "stars": 96125, "forks": 14720, "age_days": 349, "days_since_push": 0, "description": "Open-source real-time global intelligence dashboard, REST API, and MCP server \u2014 live geopolitics, conflicts, shipping chokepoints, markets, and countr"}
+
+--- Iteration 13 ---
+LLM: {"tool_name": "calculate", "tool_arguments": {"expression": "(96125 / (349 / 30)) / (1 + 0 / 30)"}}
+→ Calling tool: calculate({'expression': '(96125 / (349 / 30)) / (1 + 0 / 30)'})
+→ Result: {"result": "8262.893982808024"}
+
+--- Iteration 14 ---
+LLM: {"tool_name": "get_repo_stats", "tool_arguments": {"full_name": "headroomlabs-ai/headroom"}}
+→ Calling tool: get_repo_stats({'full_name': 'headroomlabs-ai/headroom'})
+→ Result: {"repo": "headroomlabs-ai/headroom", "stars": 82536, "forks": 6556, "age_days": 350, "days_since_push": 0, "description": "Compress tool outputs, logs, files, and RAG chunks before they reach the LLM. 20% fewer tokens for coding agents, 60-95% fewer tokens for JSON, same a"}
+
+--- Iteration 15 ---
+LLM: {"tool_name": "calculate", "tool_arguments": {"expression": "(82536 / (350 / 30)) / (1 + 0 / 30)"}}
+→ Calling tool: calculate({'expression': '(82536 / (350 / 30)) / (1 + 0 / 30)'})
+→ Result: {"result": "7074.514285714286"}
+
+--- Iteration 16 ---
+LLM: {"answer": "AI agents (ranked by growth_score): 1) obra/superpowers: 23394.34 (343,117 stars, 440 days old, pushed today). 2) NousResearch/hermes-agent: 15945.78 (275,862 stars, 519 days old, pushed today). 3) firecrawl/firecrawl: 6831.14 (223,606 stars, 982 days old, pushed today). MCP servers (ranked by growth_score): 1) koala73/worldmonitor: 8262.89 (96,125 stars, 349 days old, pushed today). 2) headroomlabs-ai/headroom: 7074.51 (82,536 stars, 350 days old, pushed today). 3) punkpeye/awesome-mcp-servers: 3832.91 (99,545 stars, 754 days old, pushed 1 day ago). Overall ranking: obra/superpowers (23394.34), NousResearch/hermes-agent (15945.78), koala73/worldmonitor (8262.89), headroomlabs-ai/headroom (7074.51), firecrawl/firecrawl (6831.14), punkpeye/awesome-mcp-servers (3832.91). Recommendation: learn from obra/superpowers. It has the highest growth_score by a wide margin and is actively maintained. It is an agentic skills framework and software development methodology, so it is a good fit for learning how to build agents. For MCP servers specifically, start with koala73/worldmonitor, which is a real MCP server with the best growth_score in that topic. Use punkpeye/awesome-mcp-servers as a reference list, since its score is lower because it is a curated collection and not a codebase."}
+
+============================================================
+  Agent Answer: AI agents (ranked by growth_score): 1) obra/superpowers: 23394.34 (343,117 stars, 440 days old, pushed today). 2) NousResearch/hermes-agent: 15945.78 (275,862 stars, 519 days old, pushed today). 3) firecrawl/firecrawl: 6831.14 (223,606 stars, 982 days old, pushed today). MCP servers (ranked by growth_score): 1) koala73/worldmonitor: 8262.89 (96,125 stars, 349 days old, pushed today). 2) headroomlabs-ai/headroom: 7074.51 (82,536 stars, 350 days old, pushed today). 3) punkpeye/awesome-mcp-servers: 3832.91 (99,545 stars, 754 days old, pushed 1 day ago). Overall ranking: obra/superpowers (23394.34), NousResearch/hermes-agent (15945.78), koala73/worldmonitor (8262.89), headroomlabs-ai/headroom (7074.51), firecrawl/firecrawl (6831.14), punkpeye/awesome-mcp-servers (3832.91). Recommendation: learn from obra/superpowers. It has the highest growth_score by a wide margin and is actively maintained. It is an agentic skills framework and software development methodology, so it is a good fit for learning how to build agents. For MCP servers specifically, start with koala73/worldmonitor, which is a real MCP server with the best growth_score in that topic. Use punkpeye/awesome-mcp-servers as a reference list, since its score is lower because it is a curated collection and not a codebase.
+============================================================

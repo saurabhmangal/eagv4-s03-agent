@@ -15,6 +15,7 @@ Before running:
 
 Run:
   python topic_scout.py "AI agents" "MCP servers"
+  python topic_scout.py --claude "AI agents"   # use Claude Code CLI as the LLM
   python topic_scout.py --mock "AI agents"     # scripted LLM, no API key needed
 """
 import json
@@ -32,10 +33,11 @@ from datetime import datetime, timezone
 # ============================================================
 THROTTLE_SECONDS = 10  # Wait before each LLM call to stay under free-tier RPM limits
 MOCK = "--mock" in sys.argv
+CLAUDE = "--claude" in sys.argv  # use the local Claude Code CLI as the LLM (no Gemini key needed)
 if hasattr(sys.stdout, "reconfigure"):
     sys.stdout.reconfigure(encoding="utf-8")  # Windows consoles default to cp1252
 
-if not MOCK:
+if not MOCK and not CLAUDE:
     from dotenv import load_dotenv
     from google import genai
 
@@ -291,6 +293,19 @@ def run_agent(user_query: str, max_iterations: int = 25, verbose: bool = True):
 
 
 # ============================================================
+# Claude CLI backend:  python topic_scout.py --claude "AI agents"
+# ============================================================
+if CLAUDE:
+    import subprocess
+
+    def call_llm(prompt: str) -> str:  # noqa: F811
+        # --tools "" => Claude may only answer with text (our agent loop runs the tools)
+        out = subprocess.run(["claude", "-p", "--tools", ""], input=prompt, capture_output=True,
+                             text=True, encoding="utf-8", shell=(os.name == "nt"), timeout=180)
+        return out.stdout
+
+
+# ============================================================
 # Mock LLM (offline test of the loop, no API key)
 # ============================================================
 if MOCK:
@@ -310,7 +325,7 @@ if MOCK:
 # ============================================================
 
 if __name__ == "__main__":
-    topics = [a for a in sys.argv[1:] if a != "--mock"] or ["AI agents", "MCP servers"]
+    topics = [a for a in sys.argv[1:] if a not in ("--mock", "--claude")] or ["AI agents", "MCP servers"]
     print("\n" + "=" * 60)
     print("  SESSION 3 ASSIGNMENT: GITHUB TOPIC SCOUT AGENT")
     print("=" * 60)
