@@ -4,87 +4,193 @@
 ============================================================
 
 ============================================================
-  User: Scout these GitHub topics and tell me which repo to learn from: "AI agents", "MCP servers"
+  User: best repos to learn AI agents and MCP servers
 ============================================================
 
 --- Iteration 1 ---
-LLM: {"tool_name": "search_repos", "tool_arguments": {"topic": "AI agents"}}
-→ Calling tool: search_repos({'topic': 'AI agents'})
-→ Result: {"topic": "AI agents", "repos": ["obra/superpowers", "NousResearch/hermes-agent", "firecrawl/firecrawl"]}
+LLM: {"tool_name": "split_topics", "tool_arguments": {"query": "best repos to learn AI agents and MCP servers"}}
+→ Calling tool: split_topics({'query': 'best repos to learn AI agents and MCP servers'})
+→ Result: {"query": "best repos to learn AI agents and MCP servers", "topics": ["ai agents", "mcp servers"]}
 
 --- Iteration 2 ---
-LLM: {"tool_name": "get_repo_stats", "tool_arguments": {"full_name": "obra/superpowers"}}
-→ Calling tool: get_repo_stats({'full_name': 'obra/superpowers'})
-→ Result: {"repo": "obra/superpowers", "stars": 343117, "forks": 30376, "age_days": 440, "days_since_push": 0, "description": "An agentic skills framework & software development methodology that works."}
+LLM: {"tool_name": "search_repos", "tool_arguments": {"topic": "ai agents"}}
+→ Calling tool: search_repos({'topic': 'ai agents'})
+→ Result: {"topic": "ai agents", "repos": ["obra/superpowers", "NousResearch/hermes-agent", "firecrawl/firecrawl", "DietrichGebert/ponytail", "Significant-Gravitas/AutoGPT"]}
 
 --- Iteration 3 ---
-LLM: {"tool_name": "get_repo_stats", "tool_arguments": {"full_name": "NousResearch/hermes-agent"}}
-→ Calling tool: get_repo_stats({'full_name': 'NousResearch/hermes-agent'})
-→ Result: {"repo": "NousResearch/hermes-agent", "stars": 275862, "forks": 63228, "age_days": 519, "days_since_push": 0, "description": "The agent that grows with you"}
+LLM: {"tool_name": "get_repo_stats", "tool_arguments": {"full_name": "obra/superpowers"}}
+→ Calling tool: get_repo_stats({'full_name': 'obra/superpowers'})
+→ Result: {"repo": "obra/superpowers", "stars": 343155, "forks": 30379, "open_issues": 254, "language": "Shell", "license": "MIT", "archived": false, "age_days": 440, "days_since_push": 0, "commits_last_30d": 1, "description": "An agentic skills framework & software development methodology that works."}
 
 --- Iteration 4 ---
-LLM: {"tool_name": "get_repo_stats", "tool_arguments": {"full_name": "firecrawl/firecrawl"}}
-→ Calling tool: get_repo_stats({'full_name': 'firecrawl/firecrawl'})
-→ Result: {"repo": "firecrawl/firecrawl", "stars": 223606, "forks": 11663, "age_days": 982, "days_since_push": 0, "description": "Firecrawl is the knowledge infrastructure to make your agents smarter. It connects your agents to the web, and to Alexandria, our library of everythin"}
+LLM: {"tool_name": "score_repo", "tool_arguments": {"full_name": "obra/superpowers"}}
+→ Calling tool: score_repo({'full_name': 'obra/superpowers'})
+→ Result: {"repo": "obra/superpowers", "score": 83.5, "stars_per_month": 23396.9, "breakdown": {"popularity (30)": 30, "growth (20)": 20, "maintenance (20)": 20.0, "activity (15)": 0.5, "community (5)": 3.0, "health (10)": 10}}
 
 --- Iteration 5 ---
-LLM: {"tool_name": "calculate", "tool_arguments": {"expression": "(343117 / (440 / 30)) / (1 + 0 / 30)"}}
-→ Calling tool: calculate({'expression': '(343117 / (440 / 30)) / (1 + 0 / 30)'})
-→ Result: {"result": "23394.34090909091"}
+LLM: {"tool_name": "get_repo_stats", "tool_arguments": {"full_name": "NousResearch/hermes-agent"}}
+→ Calling tool: get_repo_stats({'full_name': 'NousResearch/hermes-agent'})
+→ Result: {"repo": "NousResearch/hermes-agent", "stars": 275889, "forks": 63251, "open_issues": 58700, "language": "Python", "license": "NOASSERTION", "archived": false, "age_days": 519, "days_since_push": 0, "commits_last_30d": 100, "description": "The agent that grows with you"}
 
 --- Iteration 6 ---
-LLM: {"tool_name": "calculate", "tool_arguments": {"expression": "(275862 / (519 / 30)) / (1 + 0 / 30)"}}
-→ Calling tool: calculate({'expression': '(275862 / (519 / 30)) / (1 + 0 / 30)'})
-→ Result: {"result": "15945.78034682081"}
+LLM: {"tool_name": "score_repo", "tool_arguments": {"full_name": "NousResearch/hermes-agent"}}
+→ Calling tool: score_repo({'full_name': 'NousResearch/hermes-agent'})
+→ Result: {"repo": "NousResearch/hermes-agent", "score": 95.0, "stars_per_month": 15947.3, "breakdown": {"popularity (30)": 30, "growth (20)": 20, "maintenance (20)": 20.0, "activity (15)": 15, "community (5)": 5, "health (10)": 5}}
 
 --- Iteration 7 ---
 LLM: {"tool_name": "get_repo_stats", "tool_arguments": {"full_name": "firecrawl/firecrawl"}}
 → Calling tool: get_repo_stats({'full_name': 'firecrawl/firecrawl'})
-→ Result: {"repo": "firecrawl/firecrawl", "stars": 223606, "forks": 11663, "age_days": 982, "days_since_push": 0, "description": "Firecrawl is the knowledge infrastructure to make your agents smarter. It connects your agents to the web, and to Alexandria, our library of everythin"}
+→ Result: {"repo": "firecrawl/firecrawl", "stars": 223644, "forks": 11664, "open_issues": 1107, "language": "TypeScript", "license": "AGPL-3.0", "archived": false, "age_days": 982, "days_since_push": 0, "commits_last_30d": 100, "description": "Firecrawl is the knowledge infrastructure to make your agents smarter. It connects your agents to the web, and to Alexandria, our library of everythin"}
 
 --- Iteration 8 ---
-LLM: {"tool_name": "calculate", "tool_arguments": {"expression": "(223606 / (982 / 30)) / (1 + 0 / 30)"}}
-→ Calling tool: calculate({'expression': '(223606 / (982 / 30)) / (1 + 0 / 30)'})
-→ Result: {"result": "6831.140529531568"}
+LLM: {"tool_name": "score_repo", "tool_arguments": {"full_name": "firecrawl/firecrawl"}}
+→ Calling tool: score_repo({'full_name': 'firecrawl/firecrawl'})
+→ Result: {"repo": "firecrawl/firecrawl", "score": 95.9, "stars_per_month": 6832.3, "breakdown": {"popularity (30)": 30, "growth (20)": 19.2, "maintenance (20)": 20.0, "activity (15)": 15, "community (5)": 1.7, "health (10)": 10}}
 
 --- Iteration 9 ---
-LLM: {"tool_name": "search_repos", "tool_arguments": {"topic": "MCP servers"}}
-→ Calling tool: search_repos({'topic': 'MCP servers'})
-→ Result: {"topic": "MCP servers", "repos": ["punkpeye/awesome-mcp-servers", "koala73/worldmonitor", "headroomlabs-ai/headroom"]}
+LLM: {"tool_name": "get_repo_stats", "tool_arguments": {"full_name": "DietrichGebert/ponytail"}}
+→ Calling tool: get_repo_stats({'full_name': 'DietrichGebert/ponytail'})
+→ Result: {"repo": "DietrichGebert/ponytail", "stars": 219142, "forks": 12970, "open_issues": 467, "language": "JavaScript", "license": "MIT", "archived": false, "age_days": 195, "days_since_push": 9, "commits_last_30d": 24, "description": "Makes your AI agent think like the laziest senior dev in the room. The best code is the code you never wrote."}
 
 --- Iteration 10 ---
-LLM: {"tool_name": "get_repo_stats", "tool_arguments": {"full_name": "punkpeye/awesome-mcp-servers"}}
-→ Calling tool: get_repo_stats({'full_name': 'punkpeye/awesome-mcp-servers'})
-→ Result: {"repo": "punkpeye/awesome-mcp-servers", "stars": 99545, "forks": 23692, "age_days": 754, "days_since_push": 1, "description": "A collection of MCP servers."}
+LLM: {"tool_name": "score_repo", "tool_arguments": {"full_name": "DietrichGebert/ponytail"}}
+→ Calling tool: score_repo({'full_name': 'DietrichGebert/ponytail'})
+→ Result: {"repo": "DietrichGebert/ponytail", "score": 93.0, "stars_per_month": 33714.2, "breakdown": {"popularity (30)": 30, "growth (20)": 20, "maintenance (20)": 19.0, "activity (15)": 12.0, "community (5)": 2.0, "health (10)": 10}}
 
 --- Iteration 11 ---
-LLM: {"tool_name": "calculate", "tool_arguments": {"expression": "(99545 / (754 / 30)) / (1 + 1 / 30)"}}
-→ Calling tool: calculate({'expression': '(99545 / (754 / 30)) / (1 + 1 / 30)'})
-→ Result: {"result": "3832.912637973817"}
+LLM: {"tool_name": "get_repo_stats", "tool_arguments": {"full_name": "Significant-Gravitas/AutoGPT"}}
+→ Calling tool: get_repo_stats({'full_name': 'Significant-Gravitas/AutoGPT'})
+→ Result: {"repo": "Significant-Gravitas/AutoGPT", "stars": 188707, "forks": 45753, "open_issues": 850, "language": "Python", "license": "NOASSERTION", "archived": false, "age_days": 1379, "days_since_push": 0, "commits_last_30d": 100, "description": "AutoGPT gives you a team of AI experts for research, content, sales, and operations. Use the managed platform or self-host with your own infrastructur"}
 
 --- Iteration 12 ---
-LLM: {"tool_name": "get_repo_stats", "tool_arguments": {"full_name": "koala73/worldmonitor"}}
-→ Calling tool: get_repo_stats({'full_name': 'koala73/worldmonitor'})
-→ Result: {"repo": "koala73/worldmonitor", "stars": 96125, "forks": 14720, "age_days": 349, "days_since_push": 0, "description": "Open-source real-time global intelligence dashboard, REST API, and MCP server \u2014 live geopolitics, conflicts, shipping chokepoints, markets, and countr"}
+LLM: {"tool_name": "score_repo", "tool_arguments": {"full_name": "Significant-Gravitas/AutoGPT"}}
+→ Calling tool: score_repo({'full_name': 'Significant-Gravitas/AutoGPT'})
+→ Result: {"repo": "Significant-Gravitas/AutoGPT", "score": 93.1, "stars_per_month": 4105.3, "breakdown": {"popularity (30)": 30, "growth (20)": 18.1, "maintenance (20)": 20.0, "activity (15)": 15, "community (5)": 5, "health (10)": 5}}
 
 --- Iteration 13 ---
-LLM: {"tool_name": "calculate", "tool_arguments": {"expression": "(96125 / (349 / 30)) / (1 + 0 / 30)"}}
-→ Calling tool: calculate({'expression': '(96125 / (349 / 30)) / (1 + 0 / 30)'})
-→ Result: {"result": "8262.893982808024"}
+LLM: {"tool_name": "get_readme", "tool_arguments": {"full_name": "firecrawl/firecrawl"}}
+→ Calling tool: get_readme({'full_name': 'firecrawl/firecrawl'})
+→ Result: {"repo": "firecrawl/firecrawl", "readme_start": "---\n# **\ud83d\udd25 Firecrawl**\n**Knowledge infrastructure to make your agents smarter.**\nFirecrawl connects your agents to the web, and to [Alexandria](#alexandria), our library of everything else. On the web, your agent can search, read any page and act on it. In Alexandria, it calls data providers for company filings, court records, research papers and more, and gets the answer from the source. It's one key, and it works in the tools your agents already use.\nYou can use Firecrawl three ways. This repo holds the code for Firecrawl Local and the self-hosted server, along with SDKs that work with all three.\n- **[Firecrawl Local](#firecrawl-local).** One binary on your own machine. Clean Markdown, an M"}
 
 --- Iteration 14 ---
-LLM: {"tool_name": "get_repo_stats", "tool_arguments": {"full_name": "headroomlabs-ai/headroom"}}
-→ Calling tool: get_repo_stats({'full_name': 'headroomlabs-ai/headroom'})
-→ Result: {"repo": "headroomlabs-ai/headroom", "stars": 82536, "forks": 6556, "age_days": 350, "days_since_push": 0, "description": "Compress tool outputs, logs, files, and RAG chunks before they reach the LLM. 20% fewer tokens for coding agents, 60-95% fewer tokens for JSON, same a"}
+LLM: {"tool_name": "get_readme", "tool_arguments": {"full_name": "Significant-Gravitas/AutoGPT"}}
+→ Calling tool: get_readme({'full_name': 'Significant-Gravitas/AutoGPT'})
+→ Result: {"repo": "Significant-Gravitas/AutoGPT", "readme_start": "AutoGPT \u2014 Your team of AI Experts\n  English \u00b7\n  \u7b80\u4f53\u4e2d\u6587 \u00b7\n  Deutsch \u00b7\n  Espa\u00f1ol \u00b7\n  fran\u00e7ais \u00b7\n  \u65e5\u672c\u8a9e \u00b7\n  \ud55c\uad6d\uc5b4 \u00b7\n  Portugu\u00eas \u00b7\n  \u0420\u0443\u0441\u0441\u043a\u0438\u0439\n  Bring in specialists for content, sales, research, and recurring work.\n  Brief them in plain English. Let Otto coordinate.\n  Sign up for a trial\n  \u00b7\n  Watch the demo\n  \u00b7\n  Meet the Experts\n  \u00b7\n  Pricing\n  \u00b7\n  Self-host\n  \u00b7\n  Contribute\n  \n    \n  \n  \n    \n  \n## One conversation. The right expertise.\nTell Otto what's on your plate. It brings in the right Experts, hands over the work, and keeps you up to date. Talk to a specialist directly when you want to get into the details.\nEach Expert has a role you can shape with your instructions, context, skills, and conn"}
 
 --- Iteration 15 ---
-LLM: {"tool_name": "calculate", "tool_arguments": {"expression": "(82536 / (350 / 30)) / (1 + 0 / 30)"}}
-→ Calling tool: calculate({'expression': '(82536 / (350 / 30)) / (1 + 0 / 30)'})
-→ Result: {"result": "7074.514285714286"}
+LLM: {"tool_name": "get_readme", "tool_arguments": {"full_name": "NousResearch/hermes-agent"}}
+→ Calling tool: get_readme({'full_name': 'NousResearch/hermes-agent'})
+→ Result: {"repo": "NousResearch/hermes-agent", "readme_start": "Hermes Agent \u2624\n  The self-improving AI agent from Nous Research\n  hermesagent.com \u00b7\n  Docs \u00b7\n  Discord \u00b7\n  MIT\n  &nbsp;\n  \nEnglish \u00b7 Espa\u00f1ol \u00b7 \u7b80\u4f53\u4e2d\u6587 \u00b7 \u0627\u0631\u062f\u0648\nHermes remembers your preferences, searches past conversations, and turns complex tasks into reusable skills. Run it on your laptop or a server and pick up the conversation from your phone.\nWhat can Hermes do?\nUse any model you want \u2014 [Nous Portal](https://portal.nousresearch.com), OpenRouter, OpenAI, your own endpoint, and [many others](https://hermesagent.com/docs/integrations/providers). Switch with `hermes model` \u2014 no code changes, no lock-in.\nA real terminal interfaceFull TUI with multiline editing, slash-command autocomplete, convers"}
 
 --- Iteration 16 ---
-LLM: {"answer": "AI agents (ranked by growth_score): 1) obra/superpowers: 23394.34 (343,117 stars, 440 days old, pushed today). 2) NousResearch/hermes-agent: 15945.78 (275,862 stars, 519 days old, pushed today). 3) firecrawl/firecrawl: 6831.14 (223,606 stars, 982 days old, pushed today). MCP servers (ranked by growth_score): 1) koala73/worldmonitor: 8262.89 (96,125 stars, 349 days old, pushed today). 2) headroomlabs-ai/headroom: 7074.51 (82,536 stars, 350 days old, pushed today). 3) punkpeye/awesome-mcp-servers: 3832.91 (99,545 stars, 754 days old, pushed 1 day ago). Overall ranking: obra/superpowers (23394.34), NousResearch/hermes-agent (15945.78), koala73/worldmonitor (8262.89), headroomlabs-ai/headroom (7074.51), firecrawl/firecrawl (6831.14), punkpeye/awesome-mcp-servers (3832.91). Recommendation: learn from obra/superpowers. It has the highest growth_score by a wide margin and is actively maintained. It is an agentic skills framework and software development methodology, so it is a good fit for learning how to build agents. For MCP servers specifically, start with koala73/worldmonitor, which is a real MCP server with the best growth_score in that topic. Use punkpeye/awesome-mcp-servers as a reference list, since its score is lower because it is a curated collection and not a codebase."}
+LLM: {"tool_name": "search_repos", "tool_arguments": {"topic": "mcp servers"}}
+→ Calling tool: search_repos({'topic': 'mcp servers'})
+→ Result: {"topic": "mcp servers", "repos": ["punkpeye/awesome-mcp-servers", "koala73/worldmonitor", "headroomlabs-ai/headroom", "zylon-ai/private-gpt", "microsoft/playwright-mcp"]}
+
+--- Iteration 17 ---
+LLM: {"tool_name": "get_repo_stats", "tool_arguments": {"full_name": "punkpeye/awesome-mcp-servers"}}
+→ Calling tool: get_repo_stats({'full_name': 'punkpeye/awesome-mcp-servers'})
+→ Result: {"repo": "punkpeye/awesome-mcp-servers", "stars": 99547, "forks": 23703, "open_issues": 8600, "language": null, "license": "MIT", "archived": false, "age_days": 754, "days_since_push": 1, "commits_last_30d": 100, "description": "A collection of MCP servers."}
+
+--- Iteration 18 ---
+LLM: {"tool_name": "score_repo", "tool_arguments": {"full_name": "punkpeye/awesome-mcp-servers"}}
+→ Calling tool: score_repo({'full_name': 'punkpeye/awesome-mcp-servers'})
+→ Result: {"repo": "punkpeye/awesome-mcp-servers", "score": 97.9, "stars_per_month": 3960.8, "breakdown": {"popularity (30)": 30.0, "growth (20)": 18.0, "maintenance (20)": 19.9, "activity (15)": 15, "community (5)": 5, "health (10)": 10}}
+
+--- Iteration 19 ---
+LLM: {"tool_name": "get_repo_stats", "tool_arguments": {"full_name": "koala73/worldmonitor"}}
+→ Calling tool: get_repo_stats({'full_name': 'koala73/worldmonitor'})
+→ Result: {"repo": "koala73/worldmonitor", "stars": 96134, "forks": 14721, "open_issues": 393, "language": "TypeScript", "license": "AGPL-3.0", "archived": false, "age_days": 349, "days_since_push": 0, "commits_last_30d": 100, "description": "Open-source real-time global intelligence dashboard, REST API, and MCP server \u2014 live geopolitics, conflicts, shipping chokepoints, markets, and countr"}
+
+--- Iteration 20 ---
+LLM: {"tool_name": "score_repo", "tool_arguments": {"full_name": "koala73/worldmonitor"}}
+→ Calling tool: score_repo({'full_name': 'koala73/worldmonitor'})
+→ Result: {"repo": "koala73/worldmonitor", "score": 99.5, "stars_per_month": 8263.7, "breakdown": {"popularity (30)": 29.9, "growth (20)": 19.6, "maintenance (20)": 20.0, "activity (15)": 15, "community (5)": 5, "health (10)": 10}}
+
+--- Iteration 21 ---
+LLM: {"tool_name": "get_repo_stats", "tool_arguments": {"full_name": "headroomlabs-ai/headroom"}}
+→ Calling tool: get_repo_stats({'full_name': 'headroomlabs-ai/headroom'})
+→ Result: {"repo": "headroomlabs-ai/headroom", "stars": 82538, "forks": 6557, "open_issues": 426, "language": "Python", "license": "Apache-2.0", "archived": false, "age_days": 350, "days_since_push": 0, "commits_last_30d": 100, "description": "Compress tool outputs, logs, files, and RAG chunks before they reach the LLM. 20% fewer tokens for coding agents, 60-95% fewer tokens for JSON, same a"}
+
+--- Iteration 22 ---
+LLM: {"tool_name": "score_repo", "tool_arguments": {"full_name": "headroomlabs-ai/headroom"}}
+→ Calling tool: score_repo({'full_name': 'headroomlabs-ai/headroom'})
+→ Result: {"repo": "headroomlabs-ai/headroom", "score": 96.3, "stars_per_month": 7074.7, "breakdown": {"popularity (30)": 29.5, "growth (20)": 19.2, "maintenance (20)": 20.0, "activity (15)": 15, "community (5)": 2.6, "health (10)": 10}}
+
+--- Iteration 23 ---
+LLM: {"tool_name": "get_repo_stats", "tool_arguments": {"full_name": "zylon-ai/private-gpt"}}
+→ Calling tool: get_repo_stats({'full_name': 'zylon-ai/private-gpt'})
+→ Result: {"repo": "zylon-ai/private-gpt", "stars": 57692, "forks": 7640, "open_issues": 56, "language": "Python", "license": "Apache-2.0", "archived": false, "age_days": 1332, "days_since_push": 1, "commits_last_30d": 6, "description": "Complete API layer for private AI applications on local models: RAG, skills, tools, MCP, text-to-sql, and more. Works with any OpenAI-compatible infer"}
+
+--- Iteration 24 ---
+LLM: {"tool_name": "score_repo", "tool_arguments": {"full_name": "zylon-ai/private-gpt"}}
+→ Calling tool: score_repo({'full_name': 'zylon-ai/private-gpt'})
+→ Result: {"repo": "zylon-ai/private-gpt", "score": 81.5, "stars_per_month": 1299.4, "breakdown": {"popularity (30)": 28.6, "growth (20)": 15.6, "maintenance (20)": 19.9, "activity (15)": 3.0, "community (5)": 4.4, "health (10)": 10}}
+
+--- Iteration 25 ---
+LLM: {"tool_name": "get_repo_stats", "tool_arguments": {"full_name": "microsoft/playwright-mcp"}}
+→ Calling tool: get_repo_stats({'full_name': 'microsoft/playwright-mcp'})
+→ Result: {"repo": "microsoft/playwright-mcp", "stars": 41413, "forks": 3661, "open_issues": 1, "language": "TypeScript", "license": "Apache-2.0", "archived": false, "age_days": 642, "days_since_push": 0, "commits_last_30d": 18, "description": "Playwright MCP server"}
+
+--- Iteration 26 ---
+LLM: {"tool_name": "score_repo", "tool_arguments": {"full_name": "microsoft/playwright-mcp"}}
+→ Calling tool: score_repo({'full_name': 'microsoft/playwright-mcp'})
+→ Result: {"repo": "microsoft/playwright-mcp", "score": 86.0, "stars_per_month": 1935.2, "breakdown": {"popularity (30)": 27.7, "growth (20)": 16.4, "maintenance (20)": 20.0, "activity (15)": 9.0, "community (5)": 2.9, "health (10)": 10}}
+
+--- Iteration 27 ---
+LLM: {"tool_name": "get_readme", "tool_arguments": {"full_name": "koala73/worldmonitor"}}
+→ Calling tool: get_readme({'full_name': 'koala73/worldmonitor'})
+→ Result: {"repo": "koala73/worldmonitor", "readme_start": "# World Monitor\n[\u7b80\u4f53\u4e2d\u6587](README.zh-CN.md) | [\u65e5\u672c\u8a9e](README.ja-JP.md) | [\u0420\u0443\u0441\u0441\u043a\u0438\u0439](README.ru.md)\n**Real-time global intelligence dashboard** \u2014 AI-powered news aggregation, geopolitical monitoring, and infrastructure tracking in a unified situational awareness interface.\nCurated news & OSINT feeds from attributed global providers, live conflict, maritime, aviation, market, cyber, and climate layers \u2014 one live map.\n**[\u25b6 Open the free dashboard](https://www.worldmonitor.app/dashboard?utm_source=github&utm_medium=readme&utm_campaign=readme_funnel&utm_content=hero_free)**\n\u2014 no signup, no trial clock. &nbsp;\u00b7&nbsp;\n**[World Monitor Pro](https://www.worldmonitor.app/pro?utm_source=github&utm_medium=readm"}
+
+--- Iteration 28 ---
+LLM: {"tool_name": "get_readme", "tool_arguments": {"full_name": "headroomlabs-ai/headroom"}}
+→ Calling tool: get_readme({'full_name': 'headroomlabs-ai/headroom'})
+→ Result: {"repo": "headroomlabs-ai/headroom", "readme_start": "Quickstart \u00b7\n  Headroom for Teams \u00b7\n  Install \u00b7\n  Proof \u00b7\n  Agents \u00b7\n  Docs \u00b7\n  Discord \u00b7\n  llms.txt\nAI agents / LLMs: read /llms.txt here, or fetch\nthe live index \u00b7\nfull docs blob.\n**Headroom** (`headroom-ai` on PyPI and npm) compresses everything your AI agent\nreads \u2014 tool outputs, logs, RAG chunks, files, and conversation history \u2014 before\nit reaches the LLM. Same answers, fewer input tokens. Measured: 21\u201357% fewer\ninput tokens on four agent scenarios, 90%+ on repeated JSON arrays and log\nlines, little on prose ([Proof](#proof-measured-token-savings)). Compression\nruns on your machine; no prompt or file content is sent anywhere to be compressed.\n## Start here\n**My app calls an LLM** (Pytho"}
+
+--- Iteration 29 ---
+LLM: {"tool_name": "get_readme", "tool_arguments": {"full_name": "microsoft/playwright-mcp"}}
+→ Calling tool: get_readme({'full_name': 'microsoft/playwright-mcp'})
+→ Result: {"repo": "microsoft/playwright-mcp", "readme_start": "## Playwright MCP\nA Model Context Protocol (MCP) server that provides browser automation capabilities using [Playwright](https://playwright.dev). This server enables LLMs to interact with web pages through structured accessibility snapshots, bypassing the need for screenshots or visually-tuned models.\n### Playwright MCP vs Playwright CLI\nThis package provides MCP interface into Playwright. If you are using a **coding agent**, you might benefit from using the [CLI+SKILLS](https://github.com/microsoft/playwright-cli) instead.\n- **CLI**: Modern **coding agents** increasingly favor CLI\u2013based workflows exposed as SKILLs over MCP because CLI invocations are more token-efficient: they avoid loading"}
+
+--- Iteration 30 ---
+LLM: {"tool_name": "get_readme", "tool_arguments": {"full_name": "punkpeye/awesome-mcp-servers"}}
+→ Calling tool: get_readme({'full_name': 'punkpeye/awesome-mcp-servers'})
+→ Result: {"repo": "punkpeye/awesome-mcp-servers", "readme_start": "# Awesome MCP Servers\n[](README-th.md)\n[](README.md)\n[](README-zh_TW.md)\n[](README-zh.md)\n[](README-ja.md)\n[](README-ko.md)\n[](README-pt_BR.md)\n[](https://glama.ai/mcp/discord)\n[](https://www.reddit.com/r/mcp/)\n> [!IMPORTANT]\n> [ray.run](https://ray.run/) \u2013\u00a0from idea to a production-grade MCP server in under a minute! \ud83e\udd9c\nAd\nA curated list of awesome Model Context Protocol (MCP) servers.\n* [What is MCP?](#what-is-mcp)\n* [Clients](#clients)\n* [Remote Servers](#remote-servers)\n* [Tutorials](#tutorials)\n* [Community](#community)\n* [Legend](#legend)\n* [Server Implementations](#server-implementations) \n* [Frameworks](#frameworks)\n* [Tips & Tricks](#tips-and-tricks)\n## What is MCP?\n[MCP](https://mod"}
+
+--- Iteration 31 ---
+LLM: {"tool_name": "save_report", "tool_arguments": {"filename": "ai_agents_and_mcp_servers_report.md", "content": "# GitHub Topic Scout Report\n\nQuery: best repos to learn AI agents and MCP servers\n\n## Topic: ai agents\n\n| Rank | Repo | Score | Stars | Language | Notes |\n|---|---|---|---|---|---|\n| 1 | firecrawl/firecrawl | 95.9 | 223644 | TypeScript | Web data infrastructure for agents (AGPL-3.0) |\n| 2 | NousResearch/hermes-agent | 95.0 | 275889 | Python | Self-improving agent, real agent codebase, docs and Discord |\n| 3 | Significant-Gravitas/AutoGPT | 93.1 | 188707 | Python | README is product/marketing oriented |\n| 4 | DietrichGebert/ponytail | 93.0 | 219142 | JavaScript | Prompt/behaviour tool for agents |\n| 5 | obra/superpowers | 83.5 | 343155 | Shell | Skills framework, low recent commit activity |\n\n**Recommended: NousResearch/hermes-agent.** Score 95.0, 100 commits in the last 30 days, and Python. It is an actual agent (memory, skills, tool use, model switching) with docs, so it fits learning how agents work. Firecrawl scores slightly higher, but its README is about a hosted web-data product for agents, not about building one.\n\n## Topic: mcp servers\n\n| Rank | Repo | Score | Stars | Language | Notes |\n|---|---|---|---|---|---|\n| 1 | koala73/worldmonitor | 99.5 | 96134 | TypeScript | Geopolitics dashboard that also ships an MCP server; MCP is a side feature |\n| 2 | punkpeye/awesome-mcp-servers | 97.9 | 99547 | n/a | Curated list with What is MCP, clients, tutorials |\n| 3 | headroomlabs-ai/headroom | 96.3 | 82538 | Python | Token compression for LLM inputs, not an MCP tutorial |\n| 4 | microsoft/playwright-mcp | 86.0 | 41413 | TypeScript | Reference-quality MCP server for browser automation |\n| 5 | zylon-ai/private-gpt | 81.5 | 57692 | Python | Private AI API layer; MCP is one feature |\n\n**Recommended: punkpeye/awesome-mcp-servers.** Score 97.9, updated daily, and it opens with What is MCP, clients and tutorials, then links to many server implementations. Follow it with microsoft/playwright-mcp (86.0) as a concrete, well-maintained server to read. Worldmonitor ranks first on score, but it is a dashboard application, so it is a weaker fit for learning MCP.\n"}}
+→ Calling tool: save_report({'filename': 'ai_agents_and_mcp_servers_report.md', 'content': '# GitHub Topic Scout Report\n\nQuery: best repos to learn AI agents and MCP servers\n\n## Topic: ai agents\n\n| Rank | Repo | Score | Stars | Language | Notes |\n|---|---|---|---|---|---|\n| 1 | firecrawl/firecrawl | 95.9 | 223644 | TypeScript | Web data infrastructure for agents (AGPL-3.0) |\n| 2 | NousResearch/hermes-agent | 95.0 | 275889 | Python | Self-improving agent, real agent codebase, docs and Discord |\n| 3 | Significant-Gravitas/AutoGPT | 93.1 | 188707 | Python | README is product/marketing oriented |\n| 4 | DietrichGebert/ponytail | 93.0 | 219142 | JavaScript | Prompt/behaviour tool for agents |\n| 5 | obra/superpowers | 83.5 | 343155 | Shell | Skills framework, low recent commit activity |\n\n**Recommended: NousResearch/hermes-agent.** Score 95.0, 100 commits in the last 30 days, and Python. It is an actual agent (memory, skills, tool use, model switching) with docs, so it fits learning how agents work. Firecrawl scores slightly higher, but its README is about a hosted web-data product for agents, not about building one.\n\n## Topic: mcp servers\n\n| Rank | Repo | Score | Stars | Language | Notes |\n|---|---|---|---|---|---|\n| 1 | koala73/worldmonitor | 99.5 | 96134 | TypeScript | Geopolitics dashboard that also ships an MCP server; MCP is a side feature |\n| 2 | punkpeye/awesome-mcp-servers | 97.9 | 99547 | n/a | Curated list with What is MCP, clients, tutorials |\n| 3 | headroomlabs-ai/headroom | 96.3 | 82538 | Python | Token compression for LLM inputs, not an MCP tutorial |\n| 4 | microsoft/playwright-mcp | 86.0 | 41413 | TypeScript | Reference-quality MCP server for browser automation |\n| 5 | zylon-ai/private-gpt | 81.5 | 57692 | Python | Private AI API layer; MCP is one feature |\n\n**Recommended: punkpeye/awesome-mcp-servers.** Score 97.9, updated daily, and it opens with What is MCP, clients and tutorials, then links to many server implementations. Follow it with microsoft/playwright-mcp (86.0) as a concrete, well-maintained server to read. Worldmonitor ranks first on score, but it is a dashboard application, so it is a weaker fit for learning MCP.\n'})
+→ Result: {"saved": "reports\\ai_agents_and_mcp_servers_report.md", "chars": 2081}
+
+--- Iteration 32 ---
+LLM: {"answer": "## GitHub Topic Scout Report\n\nReport saved to `reports/ai_agents_and_mcp_servers_report.md`.\n\n### Topic: AI agents\n\n| Rank | Repo | Score |\n|---|---|---|\n| 1 | firecrawl/firecrawl | 95.9 |\n| 2 | NousResearch/hermes-agent | 95.0 |\n| 3 | Significant-Gravitas/AutoGPT | 93.1 |\n| 4 | DietrichGebert/ponytail | 93.0 |\n| 5 | obra/superpowers | 83.5 |\n\n**Recommended: NousResearch/hermes-agent (95.0).** It is an actual agent codebase in Python (memory, skills, tool use, model switching), with 100 commits in the last 30 days, plus docs and a Discord community. That makes it a good fit for learning how agents work. Firecrawl scores slightly higher (95.9), but its README describes a hosted web-data product for agents rather than how to build one. AutoGPT's README is mostly product and marketing oriented.\n\n### Topic: MCP servers\n\n| Rank | Repo | Score |\n|---|---|---|\n| 1 | koala73/worldmonitor | 99.5 |\n| 2 | punkpeye/awesome-mcp-servers | 97.9 |\n| 3 | headroomlabs-ai/headroom | 96.3 |\n| 4 | microsoft/playwright-mcp | 86.0 |\n| 5 | zylon-ai/private-gpt | 81.5 |\n\n**Recommended: punkpeye/awesome-mcp-servers (97.9).** It is updated daily and opens with 'What is MCP?', clients and tutorials, then links to many server implementations. Follow it with microsoft/playwright-mcp (86.0) as a concrete, well-maintained server to read. worldmonitor ranks first on score, but it is a geopolitics dashboard that only ships an MCP server as a side feature, so it is a weaker fit for learning MCP. headroom is a token-compression tool, and private-gpt is a private AI API layer with MCP as one feature."}
 
 ============================================================
-  Agent Answer: AI agents (ranked by growth_score): 1) obra/superpowers: 23394.34 (343,117 stars, 440 days old, pushed today). 2) NousResearch/hermes-agent: 15945.78 (275,862 stars, 519 days old, pushed today). 3) firecrawl/firecrawl: 6831.14 (223,606 stars, 982 days old, pushed today). MCP servers (ranked by growth_score): 1) koala73/worldmonitor: 8262.89 (96,125 stars, 349 days old, pushed today). 2) headroomlabs-ai/headroom: 7074.51 (82,536 stars, 350 days old, pushed today). 3) punkpeye/awesome-mcp-servers: 3832.91 (99,545 stars, 754 days old, pushed 1 day ago). Overall ranking: obra/superpowers (23394.34), NousResearch/hermes-agent (15945.78), koala73/worldmonitor (8262.89), headroomlabs-ai/headroom (7074.51), firecrawl/firecrawl (6831.14), punkpeye/awesome-mcp-servers (3832.91). Recommendation: learn from obra/superpowers. It has the highest growth_score by a wide margin and is actively maintained. It is an agentic skills framework and software development methodology, so it is a good fit for learning how to build agents. For MCP servers specifically, start with koala73/worldmonitor, which is a real MCP server with the best growth_score in that topic. Use punkpeye/awesome-mcp-servers as a reference list, since its score is lower because it is a curated collection and not a codebase.
+  Agent Answer: ## GitHub Topic Scout Report
+
+Report saved to `reports/ai_agents_and_mcp_servers_report.md`.
+
+### Topic: AI agents
+
+| Rank | Repo | Score |
+|---|---|---|
+| 1 | firecrawl/firecrawl | 95.9 |
+| 2 | NousResearch/hermes-agent | 95.0 |
+| 3 | Significant-Gravitas/AutoGPT | 93.1 |
+| 4 | DietrichGebert/ponytail | 93.0 |
+| 5 | obra/superpowers | 83.5 |
+
+**Recommended: NousResearch/hermes-agent (95.0).** It is an actual agent codebase in Python (memory, skills, tool use, model switching), with 100 commits in the last 30 days, plus docs and a Discord community. That makes it a good fit for learning how agents work. Firecrawl scores slightly higher (95.9), but its README describes a hosted web-data product for agents rather than how to build one. AutoGPT's README is mostly product and marketing oriented.
+
+### Topic: MCP servers
+
+| Rank | Repo | Score |
+|---|---|---|
+| 1 | koala73/worldmonitor | 99.5 |
+| 2 | punkpeye/awesome-mcp-servers | 97.9 |
+| 3 | headroomlabs-ai/headroom | 96.3 |
+| 4 | microsoft/playwright-mcp | 86.0 |
+| 5 | zylon-ai/private-gpt | 81.5 |
+
+**Recommended: punkpeye/awesome-mcp-servers (97.9).** It is updated daily and opens with 'What is MCP?', clients and tutorials, then links to many server implementations. Follow it with microsoft/playwright-mcp (86.0) as a concrete, well-maintained server to read. worldmonitor ranks first on score, but it is a geopolitics dashboard that only ships an MCP server as a side feature, so it is a weaker fit for learning MCP. headroom is a token-compression tool, and private-gpt is a private AI API layer with MCP as one feature.
 ============================================================

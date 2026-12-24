@@ -1,7 +1,11 @@
 """
-Session 3 - Assignment: Topic Scout Agent
-Give it one or more topics (e.g. "AI agents", "MCP servers"). The agent loops:
-  search GitHub -> fetch repo stats -> calculate growth score -> recommend what to learn from.
+Session 3 - Assignment: GitHub Topic Scout Agent
+You give ONE free-form query ("best repos to learn AI agents and MCP servers").
+The agent loops through tools:
+  split_topics -> search_repos (top 5 per topic) -> get_repo_stats -> score_repo
+  -> get_readme (for the leaders) -> save_report -> final recommendation.
+Repos are judged on standard criteria (popularity, growth, maintenance, activity,
+community, health) combined into a 0-100 score by score_repo.
 
 Same pattern as the class demo 10_full_agent.py:
   system prompt + tools dict + response parser + agent loop.
@@ -14,9 +18,9 @@ Before running:
     GITHUB_TOKEN=optional (raises GitHub rate limits)
 
 Run:
-  python topic_scout.py "AI agents" "MCP servers"
-  python topic_scout.py --claude "AI agents"   # use Claude Code CLI as the LLM
-  python topic_scout.py --mock "AI agents"     # scripted LLM, no API key needed
+  python topic_scout.py "best repos to learn AI agents and MCP servers"
+  python topic_scout.py --claude "..."   # Claude Code CLI as the LLM (no Gemini key)
+  python topic_scout.py --mock "..."     # scripted LLM, offline loop demo
 """
 import json
 import re
@@ -26,12 +30,12 @@ import sys
 import time
 import urllib.parse
 import urllib.request
-from datetime import datetime, timezone
+from datetime import datetime, timezone, timedelta
 
 # ============================================================
 # Configuration
 # ============================================================
-THROTTLE_SECONDS = 10  # Wait before each LLM call to stay under free-tier RPM limits
+THROTTLE_SECONDS = 5   # Wait before each LLM call to stay under free-tier RPM limits
 MOCK = "--mock" in sys.argv
 CLAUDE = "--claude" in sys.argv  # use the local Claude Code CLI as the LLM (no Gemini key needed)
 if hasattr(sys.stdout, "reconfigure"):
@@ -62,21 +66,38 @@ def call_llm(prompt: str) -> str:
 # ============================================================
 # System Prompt
 # ============================================================
-system_prompt = """You are a GitHub Topic Scout agent. You help the user pick the best repositories to learn from for one or more topics.
+system_prompt = """You are a GitHub Topic Scout agent. The user gives a free-form query. You find the top 5 GitHub repos for each topic in it, judge them on standard criteria, and recommend which to learn from.
 
 You have access to the following tools:
 
-1. search_repos(topic: str) -> str
-   Search GitHub for the top repositories on a topic (returns up to 3 full names, sorted by stars).
-   Examples: search_repos("AI agents"), search_repos("MCP servers")
+1. split_topics(query: str) -> str
+   Query splitter: extracts the distinct topics from a free-form query (handles "and", commas, "vs").
+   Examples: split_topics("best repos to learn AI agents and MCP servers")
 
-2. get_repo_stats(full_name: str) -> str
-   Get live stats for a repo: stars, forks, age_days, days_since_push, description.
+2. search_repos(topic: str) -> str
+   Search GitHub for the top 5 repositories for ONE topic (sorted by stars, archived repos excluded).
+   Examples: search_repos("AI agents")
+
+3. get_repo_stats(full_name: str) -> str
+   Live stats: stars, forks, open_issues, language, license, age_days, days_since_push, commits_last_30d.
    Examples: get_repo_stats("langchain-ai/langchain")
 
-3. calculate(expression: str) -> str
-   Evaluate a mathematical expression using Python syntax.
-   Examples: calculate("45000 / (900 / 30)"), calculate("math.log10(45000) * 10")
+4. score_repo(full_name: str) -> str
+   Scores a repo 0-100 on standard criteria (popularity 30, growth 20, maintenance 20, activity 15,
+   community 5, health 10). Call get_repo_stats for that repo FIRST.
+   Examples: score_repo("langchain-ai/langchain")
+
+5. get_readme(full_name: str) -> str
+   First part of the repo's README, to understand what it is and how learner-friendly it is.
+   Examples: get_readme("langchain-ai/langchain")
+
+6. calculate(expression: str) -> str
+   Evaluate a mathematical expression using Python syntax (use for any extra maths).
+   Examples: calculate("math.log10(45000) * 6")
+
+7. save_report(filename: str, content: str) -> str
+   Save the final markdown report to the reports/ folder. Call it ONCE, right before your final answer.
+   Examples: save_report("ai_agents_report.md", "# Report ...")
 
 You must respond in ONE of these two JSON formats:
 
@@ -86,20 +107,18 @@ If you need to use a tool:
 If you have the final answer:
 {"answer": "<your final answer>"}
 
-PROCESS (follow it for EVERY topic the user gives):
-  1. search_repos for the topic.
-  2. get_repo_stats for each repo found.
-  3. calculate a growth score for each repo:
-        stars_per_month = stars / (age_days / 30)
-        growth_score    = stars_per_month / (1 + days_since_push / 30)
-     (fast-growing and recently updated repos score higher)
-  4. After ALL topics are done, rank the repos by growth_score and recommend which one to learn from.
+PROCESS:
+  1. split_topics on the user's query.
+  2. For EACH topic: search_repos, then for EACH of the 5 repos call get_repo_stats and then score_repo.
+  3. For the top 2 repos of each topic (by score), call get_readme to judge learner-friendliness.
+  4. Rank the 5 repos per topic by score. Pick one recommended repo per topic using the score AND the README.
+  5. save_report with a markdown table per topic, then give the final answer.
 
 IMPORTANT RULES:
 - Respond with ONLY the JSON. No other text. No markdown code fences.
 - ONE tool call per response.
-- NEVER invent stars, dates or numbers. ALWAYS use get_repo_stats for data and calculate for math.
-- The final answer must list each topic's ranked repos with their growth_score, then your recommendation.
+- NEVER invent stars, dates, scores or numbers. Use the tools.
+- The final answer must list, per topic, the 5 repos with their scores, then the recommendation and why.
 """
 
 
@@ -129,11 +148,27 @@ def calculate(expression: str) -> str:
         return json.dumps({"error": f"Calculation failed: {str(e)}"})
 
 
+STATS_CACHE = {}  # full_name -> stats, so score_repo can reuse what get_repo_stats fetched
+
+
+def split_topics(query: str) -> str:
+    """Query splitter: free-form query -> list of distinct topics"""
+    q = query.lower()
+    q = re.sub(r"\b(show me|give me|find me|find|what are|what is|which|the|best|top \d+|top|"
+               r"github|repos?|repositories|projects?|to learn|learn|learning|for|about|related to|on|in)\b", " ", q)
+    parts = re.split(r",|;|&|\+|\band\b|\bvs\.?\b|\bversus\b|\bplus\b", q)
+    topics = [re.sub(r"\s+", " ", p).strip() for p in parts]
+    topics = [t for t in topics if t]
+    if not topics:
+        return json.dumps({"error": "Could not find any topic in the query"})
+    return json.dumps({"query": query, "topics": topics})
+
+
 def search_repos(topic: str) -> str:
-    """Search GitHub for the top 3 repos for a topic"""
+    """Search GitHub for the top 5 repos for a topic"""
     try:
-        q = urllib.parse.quote(topic)
-        data = _github_get(f"https://api.github.com/search/repositories?q={q}&sort=stars&order=desc&per_page=3")
+        q = urllib.parse.quote(f"{topic} archived:false")
+        data = _github_get(f"https://api.github.com/search/repositories?q={q}&sort=stars&order=desc&per_page=5")
         repos = [i["full_name"] for i in data.get("items", [])]
         if repos:
             return json.dumps({"topic": topic, "repos": repos})
@@ -149,23 +184,85 @@ def get_repo_stats(full_name: str) -> str:
         now = datetime.now(timezone.utc)
         created = datetime.fromisoformat(r["created_at"].replace("Z", "+00:00"))
         pushed = datetime.fromisoformat(r["pushed_at"].replace("Z", "+00:00"))
-        return json.dumps({
+        since = (now - timedelta(days=30)).strftime("%Y-%m-%dT%H:%M:%SZ")
+        try:
+            commits = len(_github_get(f"https://api.github.com/repos/{full_name}/commits?since={since}&per_page=100"))
+        except Exception:
+            commits = 0
+        stats = {
             "repo": full_name,
             "stars": r["stargazers_count"],
             "forks": r["forks_count"],
-            "age_days": (now - created).days,
+            "open_issues": r["open_issues_count"],
+            "language": r.get("language"),
+            "license": (r.get("license") or {}).get("spdx_id"),
+            "archived": r.get("archived", False),
+            "age_days": max((now - created).days, 1),
             "days_since_push": (now - pushed).days,
+            "commits_last_30d": commits,
             "description": (r.get("description") or "")[:150],
-        })
+        }
+        STATS_CACHE[full_name] = stats
+        return json.dumps(stats)
     except Exception as e:
         return json.dumps({"error": f"Could not fetch {full_name}: {str(e)}"})
 
 
+def score_repo(full_name: str) -> str:
+    """Score a repo 0-100 on standard criteria (uses stats fetched by get_repo_stats)"""
+    st = STATS_CACHE.get(full_name)
+    if not st:
+        return json.dumps({"error": f"No stats for {full_name}. Call get_repo_stats first."})
+    stars_per_month = st["stars"] / (st["age_days"] / 30)
+    breakdown = {
+        "popularity (30)": min(30, 6 * math.log10(max(st["stars"], 1))),
+        "growth (20)": 20 * min(1, math.log10(stars_per_month + 1) / 4),
+        "maintenance (20)": 20 * max(0, 1 - st["days_since_push"] / 180),
+        "activity (15)": 15 * min(1, st["commits_last_30d"] / 30),
+        "community (5)": 5 * min(1, (st["forks"] / max(st["stars"], 1)) / 0.15),
+        "health (10)": (5 if st["license"] and st["license"] != "NOASSERTION" else 0) + (0 if st["archived"] else 5),
+    }
+    breakdown = {k: round(v, 1) for k, v in breakdown.items()}
+    return json.dumps({"repo": full_name, "score": round(sum(breakdown.values()), 1),
+                       "stars_per_month": round(stars_per_month, 1), "breakdown": breakdown})
+
+
+def get_readme(full_name: str) -> str:
+    """Get the first part of a repo's README"""
+    try:
+        headers = {"Accept": "application/vnd.github.raw+json", "User-Agent": "eag-topic-scout"}
+        if GITHUB_TOKEN:
+            headers["Authorization"] = f"Bearer {GITHUB_TOKEN}"
+        req = urllib.request.Request(f"https://api.github.com/repos/{full_name}/readme", headers=headers)
+        with urllib.request.urlopen(req, timeout=20) as resp:
+            text = resp.read().decode("utf-8", errors="replace")
+        text = re.sub(r"<[^>]+>|!\[[^\]]*\]\([^)]*\)", "", text)  # drop html tags / images
+        return json.dumps({"repo": full_name, "readme_start": re.sub(r"\n{2,}", "\n", text).strip()[:700]})
+    except Exception as e:
+        return json.dumps({"error": f"No README for {full_name}: {str(e)}"})
+
+
+def save_report(filename: str, content: str) -> str:
+    """Save the markdown report into reports/"""
+    try:
+        os.makedirs("reports", exist_ok=True)
+        path = os.path.join("reports", os.path.basename(filename))
+        with open(path, "w", encoding="utf-8") as f:
+            f.write(content)
+        return json.dumps({"saved": path, "chars": len(content)})
+    except Exception as e:
+        return json.dumps({"error": f"Could not save report: {str(e)}"})
+
+
 # Tool registry — maps tool names to functions
 tools = {
+    "split_topics": split_topics,
     "search_repos": search_repos,
     "get_repo_stats": get_repo_stats,
+    "score_repo": score_repo,
+    "get_readme": get_readme,
     "calculate": calculate,
+    "save_report": save_report,
 }
 
 
@@ -205,10 +302,10 @@ def parse_llm_response(text: str) -> dict:
 # The Agent Loop
 # ============================================================
 
-def run_agent(user_query: str, max_iterations: int = 25, verbose: bool = True):
+def run_agent(user_query: str, max_iterations: int = 70, verbose: bool = True):
     """
     User query -> LLM -> [Tool call -> Result -> LLM]* -> Final answer
-    Multiple topics need many iterations (search + stats + calculate per repo).
+    Multiple topics need many iterations (stats + score per repo, readmes, report).
     """
     if verbose:
         print(f"\n{'='*60}")
@@ -310,10 +407,13 @@ if CLAUDE:
 # ============================================================
 if MOCK:
     _script = iter([
-        '{"tool_name": "search_repos", "tool_arguments": {"topic": "AI agents"}}',
+        '{"tool_name": "split_topics", "tool_arguments": {"query": "best repos to learn AI agents and MCP servers"}}',
+        '{"tool_name": "search_repos", "tool_arguments": {"topic": "ai agents"}}',
         '{"tool_name": "get_repo_stats", "tool_arguments": {"full_name": "langchain-ai/langchain"}}',
-        '{"tool_name": "calculate", "tool_arguments": {"expression": "100000 / (1200 / 30) / (1 + 0 / 30)"}}',
-        '{"answer": "MOCK RUN: loop executed search -> stats -> calculate -> answer."}',
+        '{"tool_name": "score_repo", "tool_arguments": {"full_name": "langchain-ai/langchain"}}',
+        '{"tool_name": "get_readme", "tool_arguments": {"full_name": "langchain-ai/langchain"}}',
+        '{"tool_name": "save_report", "tool_arguments": {"filename": "mock_report.md", "content": "# Mock report"}}',
+        '{"answer": "MOCK RUN: split -> search -> stats -> score -> readme -> report -> answer."}',
     ])
 
     def call_llm(prompt: str) -> str:  # noqa: F811
@@ -325,11 +425,9 @@ if MOCK:
 # ============================================================
 
 if __name__ == "__main__":
-    topics = [a for a in sys.argv[1:] if a not in ("--mock", "--claude")] or ["AI agents", "MCP servers"]
+    args = [a for a in sys.argv[1:] if a not in ("--mock", "--claude")]
+    query = " ".join(args) or "best repos to learn AI agents and MCP servers"
     print("\n" + "=" * 60)
     print("  SESSION 3 ASSIGNMENT: GITHUB TOPIC SCOUT AGENT")
     print("=" * 60)
-    run_agent(
-        "Scout these GitHub topics and tell me which repo to learn from: "
-        + ", ".join(f'"{t}"' for t in topics)
-    )
+    run_agent(query)
