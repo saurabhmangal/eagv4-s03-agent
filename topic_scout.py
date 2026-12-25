@@ -53,6 +53,15 @@ if not MOCK and not CLAUDE:
     client = genai.Client(api_key=GEMINI_API_KEY)
 
 GITHUB_TOKEN = os.getenv("GITHUB_TOKEN")
+if not GITHUB_TOKEN:
+    # Fall back to the GitHub CLI login (kept in memory only - never printed or saved).
+    # Unauthenticated GitHub allows just 60 requests/hour; authenticated allows 5000.
+    try:
+        import subprocess as _sp
+        GITHUB_TOKEN = _sp.run(["gh", "auth", "token"], capture_output=True, text=True,
+                               shell=(os.name == "nt"), timeout=10).stdout.strip() or None
+    except Exception:
+        GITHUB_TOKEN = None
 
 
 def call_llm(prompt: str) -> str:
@@ -71,8 +80,8 @@ system_prompt = """You are a GitHub Topic Scout agent. The user gives a free-for
 You have access to the following tools:
 
 1. split_topics(query: str) -> str
-   Query splitter: extracts the distinct topics from a free-form query (handles "and", commas, "vs").
-   Examples: split_topics("best repos to learn AI agents and MCP servers")
+   Query splitter: extracts the distinct topics from a free-form query, even a few sentences long.
+   Examples: split_topics("I want to know repos that talk about RAG and vector databases. Also LLM evals.")
 
 2. search_repos(topic: str) -> str
    Search GitHub for the top 5 repositories for ONE topic (sorted by stars, archived repos excluded).
@@ -151,23 +160,45 @@ def calculate(expression: str) -> str:
 STATS_CACHE = {}  # full_name -> stats, so score_repo can reuse what get_repo_stats fetched
 
 
-def split_topics(query: str) -> str:
-    """Query splitter: free-form query -> list of distinct topics"""
+def _split_topics_rules(query: str) -> list:
+    """Fallback splitter (no LLM): strip filler words, split on and/commas/vs/sentences"""
     q = query.lower()
-    q = re.sub(r"\b(show me|give me|find me|find|what are|what is|which|the|best|top \d+|top|"
-               r"github|repos?|repositories|projects?|to learn|learn|learning|for|about|related to|on|in)\b", " ", q)
-    parts = re.split(r",|;|&|\+|\band\b|\bvs\.?\b|\bversus\b|\bplus\b", q)
-    topics = [re.sub(r"\s+", " ", p).strip() for p in parts]
-    topics = [t for t in topics if t]
+    q = re.sub(r"\b(i want to know|i want|i am building|i'm building|i need|show me|give me|find me|find|"
+               r"what are|what is|which|the|best|top \d+|top|also|anything|github|repos?|repositories|projects?|"
+               r"that talk about|talk about|talks about|that|to learn|learn|learning|for|about|related to|on|in|with)\b",
+               " ", q)
+    parts = re.split(r"[.,;?!]|&|\+|\band\b|\bvs\.?\b|\bversus\b|\bplus\b", q)
+    return [t for t in (re.sub(r"\s+", " ", p).strip() for p in parts) if t]
+
+
+def split_topics(query: str) -> str:
+    """Query splitter: free-form query (even 2-3 sentences) -> list of distinct GitHub search topics.
+    Uses the LLM for understanding natural language; falls back to simple rules if that fails."""
+    topics, method = [], "llm"
+    try:
+        prompt = (
+            "Extract the distinct technical topics from the user's request, as short GitHub search keyword "
+            "phrases (2-4 words each, no filler words). Maximum 3 topics (merge overlapping ones). "
+            'Respond with ONLY a JSON list of strings, e.g. ["rag pipelines", "vector databases"].\n\n'
+            f"Request: {query}"
+        )
+        raw = call_llm(prompt)
+        m = re.search(r"\[.*?\]", raw, re.DOTALL)
+        topics = [str(t).strip() for t in json.loads(m.group())] if m else []
+    except Exception:
+        topics = []
+    if not topics:
+        topics, method = _split_topics_rules(query), "rules"
+    topics = topics[:3]
     if not topics:
         return json.dumps({"error": "Could not find any topic in the query"})
-    return json.dumps({"query": query, "topics": topics})
+    return json.dumps({"query": query, "topics": topics, "method": method})
 
 
 def search_repos(topic: str) -> str:
     """Search GitHub for the top 5 repos for a topic"""
     try:
-        q = urllib.parse.quote(f"{topic} archived:false")
+        q = urllib.parse.quote(f"{topic} archived:false fork:false")
         data = _github_get(f"https://api.github.com/search/repositories?q={q}&sort=stars&order=desc&per_page=5")
         repos = [i["full_name"] for i in data.get("items", [])]
         if repos:
@@ -179,6 +210,8 @@ def search_repos(topic: str) -> str:
 
 def get_repo_stats(full_name: str) -> str:
     """Get live stats for one repo"""
+    if full_name in STATS_CACHE:
+        return json.dumps(STATS_CACHE[full_name])
     try:
         r = _github_get(f"https://api.github.com/repos/{full_name}")
         now = datetime.now(timezone.utc)
@@ -397,9 +430,15 @@ if CLAUDE:
 
     def call_llm(prompt: str) -> str:  # noqa: F811
         # --tools "" => Claude may only answer with text (our agent loop runs the tools)
-        out = subprocess.run(["claude", "-p", "--tools", ""], input=prompt, capture_output=True,
-                             text=True, encoding="utf-8", shell=(os.name == "nt"), timeout=180)
-        return out.stdout
+        for attempt in range(3):  # the CLI occasionally hangs - retry instead of crashing the loop
+            try:
+                out = subprocess.run(["claude", "-p", "--tools", ""], input=prompt, capture_output=True,
+                                     text=True, encoding="utf-8", shell=(os.name == "nt"), timeout=120)
+                if out.stdout.strip():
+                    return out.stdout
+            except subprocess.TimeoutExpired:
+                print("  [claude CLI timed out, retrying...]", flush=True)
+        return ""
 
 
 # ============================================================
