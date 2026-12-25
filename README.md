@@ -20,7 +20,7 @@ for **each topic in it**, judges them on standard criteria, reads the leaders' R
 | `save_report(file, md)` | Writes the markdown report to `reports/` |
 
 ### Scoring criteria (100 pts)
-Popularity 30 (log stars) - Growth 20 (stars/month) - Maintenance 20 (recent push) - Activity 15 (commits/30d) - Community 5 (fork ratio) - Health 10 (license, not archived). Final pick also weighs the README.
+Popularity 25 - Growth 15 - Maintenance 15 - Activity 10 - Community 5 - Health 10 - Relevance to topic 10 - Learner fit 10 (tutorial/beginner/examples signals). Off-topic search hits are filtered out; the final pick must be backed by its README.
 
 ### The loop
 `split_topics -> [search_repos -> (get_repo_stats -> score_repo) x5 -> get_readme x2] per topic -> save_report -> answer`
@@ -36,7 +36,7 @@ python topic_scout.py --mock                                                    
 ```
 
 ## Proof
-- `demo/sample_run_claude_cli.txt` - full real run output
+- `demo/sample_run_claude_cli.txt` and `demo/sample_run_beginner_query_v2.txt` (46 iterations) - full real runs
 - `reports/` - report written by the agent
 
 ## Layout

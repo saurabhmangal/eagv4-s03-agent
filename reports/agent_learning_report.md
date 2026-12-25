@@ -1,41 +1,46 @@
 # GitHub Topic Scout Report: learning AI agents by reading code
 
-## Topic 1: agent frameworks tutorials
+Reader profile: beginner who wants to learn by reading code and following tutorials.
 
-| Rank | Repo | Score | Stars | Language | Days since push |
-|---|---|---|---|---|---|
-| 1 | jjyaoao/HelloAgents | 54.3 | 3564 | Python | 79 |
-| 2 | datawhalechina/handy-multi-agent | 32.6 | 788 | Jupyter Notebook | 343 |
-| 3 | datawhalechina/wow-agent | 28.8 | 204 | Jupyter Notebook | 342 |
-| 4 | Don-No7/Hack-SQL | 26.0 | 157 | none | 918 |
-| 5 | Balint-H/mj-unity-tutorial | 22.7 | 88 | C# | 766 |
+## Topic 1: agent frameworks
 
-**Recommendation: jjyaoao/HelloAgents.** It has the highest score and its README points beginners to a `learn_version` branch that matches the Datawhale Hello-Agents tutorial. The README is in Chinese. It has had no commits in the last 30 days, and its last push was 79 days ago. Hack-SQL and mj-unity-tutorial are off-topic search matches (a SQL dump and a Unity/MuJoCo tutorial). handy-multi-agent is a good CAMEL-based alternative, but it is stale.
+| Rank | Repo | Score | Stars | Notes |
+|---|---|---|---|---|
+| 1 | crewAIInc/crewAI | 81.0 | 62,232 | Python, MIT, very active (100 commits in 30d), role-based agents (Crews) and event-driven Flows |
+| 2 | AstrBotDevs/AstrBot | 77.2 | 48,808 | Chatbot platform for messaging apps, AGPL-3.0, more of a product than a tutorial |
+| 3 | streamlit/streamlit | 76.8 | 46,962 | Data-app framework, not an agent framework |
+| 4 | obra/superpowers | 73.2 | 343,408 | Shell, a skills and methodology repo for coding agents |
+| 5 | FoundationAgents/MetaGPT | 55.7 | 71,856 | Multi-agent framework, but last push was 337 days ago |
+
+**Recommendation: crewAIInc/crewAI.** It has the top score and is actively maintained. Its README explains Crews and Flows in plain terms and points to docs. It is plain Python with a small set of core concepts (agent, task, crew), so it is a reasonable first framework to read. Caveat: the repo is large (1,770 open issues), and none of the five repos scored well on learner_fit.
 
 ## Topic 2: multi-agent systems
 
-| Rank | Repo | Score | Stars | Language | Days since push |
-|---|---|---|---|---|---|
-| 1 | ruvnet/ruflo | 96.8 | 85159 | TypeScript | 0 |
-| 2 | deepset-ai/haystack | 88.6 | 27325 | Python | 0 |
-| 3 | kortix-ai/CompanyOS | 85.4 | 20968 | TypeScript | 0 |
-| 4 | muratcankoylan/Agent-Skills-for-Context-Engineering | 78.2 | 18573 | Python | 1 |
-| 5 | NirDiamant/GenAI_Agents | 67.9 | 25389 | Jupyter Notebook | 30 |
+| Rank | Repo | Score | Stars | Notes |
+|---|---|---|---|---|
+| 1 | ruvnet/ruflo | 82.3 | 85,159 | TypeScript harness for Claude Code and Codex, product-style |
+| 2 | muratcankoylan/Agent-Skills-for-Context-Engineering | 73.6 | 18,573 | Skills for coding agents that debug other agents, advanced |
+| 3 | deepset-ai/haystack | 71.1 | 27,325 | Production LLM orchestration framework, relevance scored 0 |
+| 4 | NirDiamant/GenAI_Agents | 70.6 | 25,389 | 50+ tutorials and notebooks, from basic bots to multi-agent systems |
+| 5 | kortix-ai/CompanyOS | 57.4 | 20,969 | Agent platform for companies, relevance scored 0 |
 
-**Recommendation: NirDiamant/GenAI_Agents.** It has the lowest score here. Its description says it has 50+ tutorials, from basic bots to multi-agent systems, which suits a beginner. I did not read its README, because it was not in the top 2 by score, so this rests on the repo description. ruflo scores highest, but its README presents it as a meta-harness for Claude Code and Codex, which is a tool to use and not a tutorial. The haystack README came back empty, so I could not judge it. If you want a mature codebase to read, haystack is the best fallback.
+**Recommendation: NirDiamant/GenAI_Agents.** It ranks 4th on raw score, but it is the only repo here built as a tutorial collection, with the highest relevance (10) and the only non-zero learner_fit (5). It is the best fit for learning by reading code. The 1st-ranked ruflo is a meta-harness to use, not a codebase to learn from. Caveats: no commits in the last 30 days (last push 30 days ago), the license is listed as NOASSERTION, and the README promotes a paid book.
 
 ## Topic 3: agent memory
 
-| Rank | Repo | Score | Stars | Language | Days since push |
-|---|---|---|---|---|---|
-| 1 | affaan-m/ECC | 99.8 | 328302 | JavaScript | 1 |
-| 2 | bytedance/deer-flow | 97.6 | 86773 | Python | 0 |
-| 3 | hindsightai/hindsight | 97.1 | 76292 | Python | 0 |
-| 4 | ruvnet/ruflo | 96.8 | 85159 | TypeScript | 0 |
-| 5 | mem0ai/mem0 | 81.3 | 70955 | Python | 8 |
+| Rank | Repo | Score | Stars | Notes |
+|---|---|---|---|---|
+| 1 | hindsightai/hindsight | 92.5 | 76,302 | Python, MIT, docs, cookbook and paper, very active |
+| 2 | affaan-m/ECC | 89.8 | 328,322 | Harness optimization system covering skills and memory, broad scope |
+| 3 | ruvnet/ruflo | 87.3 | 85,159 | Meta-harness with agent memory among its features |
+| 4 | bytedance/deer-flow | 83.1 | 86,773 | Long-horizon SuperAgent harness, memory is one part |
+| 5 | mem0ai/mem0 | 76.7 | 70,959 | Memory layer for agents, Python, Apache-2.0, benchmarks in README |
 
-**Recommendation: mem0ai/mem0.** It is a Python library focused only on agent memory, with an Apache-2.0 license and a 1283-day track record, so the code is easier to read than a large harness. Its score is the lowest in this group, but only because of low recent commit activity (6 commits in 30 days). The two top-scoring repos are broad harnesses: the ECC README is about Claude Code tooling and deer-flow is a full SuperAgent system. Memory is only one part of each. hindsightai/hindsight (97.1, Python, 'Agent Memory That Learns') is the runner-up. I did not read its README.
+**Recommendation: hindsightai/hindsight.** It has the top score and is the most focused on memory itself. It has a cookbook and docs for learning, plus a paper explaining the design. The three repos just below it (ECC, ruflo, deer-flow) are broad harnesses where memory is only one feature. Runner-up: mem0ai/mem0, a simpler drop-in memory layer that is easier to read as a first example, but its score is lower because of less recent activity.
 
-## Caveats
-- Scores measure popularity and maintenance, not how good a repo is for beginners.
-- READMEs were read only for the top 2 repos per topic.
+## Suggested learning order
+1. crewAI, to learn what an agent framework looks like.
+2. GenAI_Agents, to work through multi-agent tutorials in notebooks.
+3. hindsight (or mem0), to add memory to your agents.
+
+Note: scores favour popularity and activity. learner_fit carries only 10 of 100 points, so the recommendations also weigh the README content.

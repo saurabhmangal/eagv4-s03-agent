@@ -84,17 +84,17 @@ You have access to the following tools:
    Examples: split_topics("I want to know repos that talk about RAG and vector databases. Also LLM evals.")
 
 2. search_repos(topic: str) -> str
-   Search GitHub for the top 5 repositories for ONE topic (sorted by stars, archived repos excluded).
+   Search GitHub for the top 5 RELEVANT repositories for ONE topic (off-topic hits, forks and archived repos excluded).
    Examples: search_repos("AI agents")
 
 3. get_repo_stats(full_name: str) -> str
    Live stats: stars, forks, open_issues, language, license, age_days, days_since_push, commits_last_30d.
    Examples: get_repo_stats("langchain-ai/langchain")
 
-4. score_repo(full_name: str) -> str
-   Scores a repo 0-100 on standard criteria (popularity 30, growth 20, maintenance 20, activity 15,
-   community 5, health 10). Call get_repo_stats for that repo FIRST.
-   Examples: score_repo("langchain-ai/langchain")
+4. score_repo(full_name: str, topic: str) -> str
+   Scores a repo 0-100: popularity 25, growth 15, maintenance 15, activity 10, community 5, health 10,
+   relevance to the topic 10, learner_fit 10 (tutorial/beginner/examples signals). Call get_repo_stats FIRST.
+   Examples: score_repo("langchain-ai/langchain", "ai agents")
 
 5. get_readme(full_name: str) -> str
    First part of the repo's README, to understand what it is and how learner-friendly it is.
@@ -118,9 +118,11 @@ If you have the final answer:
 
 PROCESS:
   1. split_topics on the user's query.
-  2. For EACH topic: search_repos, then for EACH of the 5 repos call get_repo_stats and then score_repo.
-  3. For the top 2 repos of each topic (by score), call get_readme to judge learner-friendliness.
+  2. For EACH topic: search_repos, then for EACH of the 5 repos call get_repo_stats and then score_repo (pass the topic).
+  3. For the top 3 repos of each topic (by score), call get_readme to judge learner-friendliness.
   4. Rank the 5 repos per topic by score. Pick one recommended repo per topic using the score AND the README.
+     You MUST have read the README of any repo you recommend - if your pick is not one you read, call get_readme on it first.
+     If the user is a beginner/learner, prefer readable, documented, tutorial-style repos over big harnesses or products.
   5. save_report with a markdown table per topic, then give the final answer.
 
 IMPORTANT RULES:
@@ -178,7 +180,7 @@ def split_topics(query: str) -> str:
     try:
         prompt = (
             "Extract the distinct technical topics from the user's request, as short GitHub search keyword "
-            "phrases (2-4 words each, no filler words). Maximum 3 topics (merge overlapping ones). "
+            "phrases (2-4 words each, no filler words, do NOT include words like tutorial/beginner/best). Maximum 3 topics (merge overlapping ones). "
             'Respond with ONLY a JSON list of strings, e.g. ["rag pipelines", "vector databases"].\n\n'
             f"Request: {query}"
         )
@@ -195,15 +197,38 @@ def split_topics(query: str) -> str:
     return json.dumps({"query": query, "topics": topics, "method": method})
 
 
+LEARN_WORDS = ("tutorial", "beginner", "learn", "course", "cookbook", "examples", "guide", "from scratch", "workshop", "lesson")
+NOISE_WORDS = {"tutorial", "tutorials", "beginner", "beginners", "learn", "learning", "guide", "best", "top", "repos", "repo"}
+
+
+def _topic_words(topic: str) -> list:
+    return [w for w in re.findall(r"[a-z0-9\-\+]+", topic.lower()) if w not in NOISE_WORDS and len(w) > 2]
+
+
+def _relevance(topic: str, text: str) -> float:
+    """Fraction of the topic's words that appear in the repo's name/description/topics (0..1)"""
+    words = _topic_words(topic)
+    if not words:
+        return 1.0
+    text = text.lower().replace("-", " ").replace("_", " ")
+    return sum(1 for w in words if w.replace("-", " ") in text) / len(words)
+
+
 def search_repos(topic: str) -> str:
-    """Search GitHub for the top 5 repos for a topic"""
+    """Search GitHub for the top 5 RELEVANT repos for a topic (searches the topic only, then filters off-topic hits)"""
     try:
-        q = urllib.parse.quote(f"{topic} archived:false fork:false")
-        data = _github_get(f"https://api.github.com/search/repositories?q={q}&sort=stars&order=desc&per_page=5")
-        repos = [i["full_name"] for i in data.get("items", [])]
+        words = _topic_words(topic) or topic.split()
+        q = urllib.parse.quote(f"{' '.join(words)} in:name,description,topics archived:false fork:false")
+        data = _github_get(f"https://api.github.com/search/repositories?q={q}&sort=stars&order=desc&per_page=15")
+        repos = []
+        for i in data.get("items", []):
+            text = f"{i['full_name']} {i.get('description') or ''} {' '.join(i.get('topics', []))}"
+            if _relevance(topic, text) >= 0.5:  # drop off-topic hits (e.g. a SQL dump matching 'tutorial')
+                repos.append({"repo": i["full_name"], "description": (i.get("description") or "")[:100]})
+        repos = repos[:5]
         if repos:
             return json.dumps({"topic": topic, "repos": repos})
-        return json.dumps({"error": f"No repos found for {topic}"})
+        return json.dumps({"error": f"No relevant repos found for {topic}"})
     except Exception as e:
         return json.dumps({"error": f"Search failed: {str(e)}"})
 
@@ -234,6 +259,7 @@ def get_repo_stats(full_name: str) -> str:
             "days_since_push": (now - pushed).days,
             "commits_last_30d": commits,
             "description": (r.get("description") or "")[:150],
+            "topics": r.get("topics", [])[:8],
         }
         STATS_CACHE[full_name] = stats
         return json.dumps(stats)
@@ -241,19 +267,23 @@ def get_repo_stats(full_name: str) -> str:
         return json.dumps({"error": f"Could not fetch {full_name}: {str(e)}"})
 
 
-def score_repo(full_name: str) -> str:
+def score_repo(full_name: str, topic: str = "") -> str:
     """Score a repo 0-100 on standard criteria (uses stats fetched by get_repo_stats)"""
     st = STATS_CACHE.get(full_name)
     if not st:
         return json.dumps({"error": f"No stats for {full_name}. Call get_repo_stats first."})
     stars_per_month = st["stars"] / (st["age_days"] / 30)
+    text = f"{full_name} {st['description']} {' '.join(st.get('topics', []))}"
+    learner_hits = sum(1 for w in LEARN_WORDS if w in text.lower())
     breakdown = {
-        "popularity (30)": min(30, 6 * math.log10(max(st["stars"], 1))),
-        "growth (20)": 20 * min(1, math.log10(stars_per_month + 1) / 4),
-        "maintenance (20)": 20 * max(0, 1 - st["days_since_push"] / 180),
-        "activity (15)": 15 * min(1, st["commits_last_30d"] / 30),
+        "popularity (25)": min(25, 5 * math.log10(max(st["stars"], 1))),
+        "growth (15)": 15 * min(1, math.log10(stars_per_month + 1) / 4),
+        "maintenance (15)": 15 * max(0, 1 - st["days_since_push"] / 180),
+        "activity (10)": 10 * min(1, st["commits_last_30d"] / 30),
         "community (5)": 5 * min(1, (st["forks"] / max(st["stars"], 1)) / 0.15),
         "health (10)": (5 if st["license"] and st["license"] != "NOASSERTION" else 0) + (0 if st["archived"] else 5),
+        "relevance (10)": 10 * _relevance(topic, text) if topic else 0,
+        "learner_fit (10)": 10 * min(1, learner_hits / 2),
     }
     breakdown = {k: round(v, 1) for k, v in breakdown.items()}
     return json.dumps({"repo": full_name, "score": round(sum(breakdown.values()), 1),
@@ -449,7 +479,7 @@ if MOCK:
         '{"tool_name": "split_topics", "tool_arguments": {"query": "best repos to learn AI agents and MCP servers"}}',
         '{"tool_name": "search_repos", "tool_arguments": {"topic": "ai agents"}}',
         '{"tool_name": "get_repo_stats", "tool_arguments": {"full_name": "langchain-ai/langchain"}}',
-        '{"tool_name": "score_repo", "tool_arguments": {"full_name": "langchain-ai/langchain"}}',
+        '{"tool_name": "score_repo", "tool_arguments": {"full_name": "langchain-ai/langchain", "topic": "ai agents"}}',
         '{"tool_name": "get_readme", "tool_arguments": {"full_name": "langchain-ai/langchain"}}',
         '{"tool_name": "save_report", "tool_arguments": {"filename": "mock_report.md", "content": "# Mock report"}}',
         '{"answer": "MOCK RUN: split -> search -> stats -> score -> readme -> report -> answer."}',

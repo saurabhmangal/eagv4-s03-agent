@@ -1,0 +1,282 @@
+
+============================================================
+  SESSION 3 ASSIGNMENT: GITHUB TOPIC SCOUT AGENT
+============================================================
+
+============================================================
+  User: I am new to AI agents and want to learn by reading code. Which repos have good beginner tutorials on agent frameworks, multi-agent systems and agent memory?
+============================================================
+
+--- Iteration 1 ---
+LLM: {"tool_name": "split_topics", "tool_arguments": {"query": "I am new to AI agents and want to learn by reading code. Which repos have good beginner tutorials on agent frameworks, multi-agent systems and agent memory?"}}
+→ Calling tool: split_topics({'query': 'I am new to AI agents and want to learn by reading code. Which repos have good beginner tutorials on agent frameworks, multi-agent systems and agent memory?'})
+→ Result: {"query": "I am new to AI agents and want to learn by reading code. Which repos have good beginner tutorials on agent frameworks, multi-agent systems and agent memory?", "topics": ["agent frameworks", "multi-agent systems", "agent memory"], "method": "llm"}
+
+--- Iteration 2 ---
+LLM: {"tool_name": "search_repos", "tool_arguments": {"topic": "agent frameworks"}}
+→ Calling tool: search_repos({'topic': 'agent frameworks'})
+→ Result: {"topic": "agent frameworks", "repos": [{"repo": "obra/superpowers", "description": "An agentic skills framework & software development methodology that works."}, {"repo": "FoundationAgents/MetaGPT", "description": "\ud83c\udf1f The Multi-Agent Framework: First AI Software Company, Towards Natural Language Programming"}, {"repo": "crewAIInc/crewAI", "description": "Framework for orchestrating role-playing, autonomous AI agents. By fostering collaborative intellige"}, {"repo": "AstrBotDevs/AstrBot", "description": "\u5728\u4efb\u610f\u804a\u5929\u5de5\u5177\u4e2d\u6253\u9020\u4f60\u60f3\u8981\u7684 AI Agent\u3002/ The building blocks for your AI agent in every chat. / AstrBot is an AI Ag"}, {"repo": "streamlit/streamlit", "description": "Streamlit \u2014 The agent-native framework for data apps and dashboards."}]}
+
+--- Iteration 3 ---
+LLM: {"tool_name": "get_repo_stats", "tool_arguments": {"full_name": "obra/superpowers"}}
+→ Calling tool: get_repo_stats({'full_name': 'obra/superpowers'})
+→ Result: {"repo": "obra/superpowers", "stars": 343408, "forks": 30408, "open_issues": 254, "language": "Shell", "license": "MIT", "archived": false, "age_days": 441, "days_since_push": 1, "commits_last_30d": 1, "description": "An agentic skills framework & software development methodology that works.", "topics": ["ai", "brainstorming", "coding", "obra", "sdlc", "skills", "subagent-driven-development", "superpowers"]}
+
+--- Iteration 4 ---
+LLM: {"tool_name": "score_repo", "tool_arguments": {"full_name": "obra/superpowers", "topic": "agent frameworks"}}
+→ Calling tool: score_repo({'full_name': 'obra/superpowers', 'topic': 'agent frameworks'})
+→ Result: {"repo": "obra/superpowers", "score": 73.2, "stars_per_month": 23361.1, "breakdown": {"popularity (25)": 25, "growth (15)": 15, "maintenance (15)": 14.9, "activity (10)": 0.3, "community (5)": 3.0, "health (10)": 10, "relevance (10)": 5.0, "learner_fit (10)": 0.0}}
+
+--- Iteration 5 ---
+LLM: {"tool_name": "search_repos", "tool_arguments": {"topic": "agent frameworks"}}
+→ Calling tool: search_repos({'topic': 'agent frameworks'})
+→ Result: {"topic": "agent frameworks", "repos": [{"repo": "obra/superpowers", "description": "An agentic skills framework & software development methodology that works."}, {"repo": "FoundationAgents/MetaGPT", "description": "\ud83c\udf1f The Multi-Agent Framework: First AI Software Company, Towards Natural Language Programming"}, {"repo": "crewAIInc/crewAI", "description": "Framework for orchestrating role-playing, autonomous AI agents. By fostering collaborative intellige"}, {"repo": "AstrBotDevs/AstrBot", "description": "\u5728\u4efb\u610f\u804a\u5929\u5de5\u5177\u4e2d\u6253\u9020\u4f60\u60f3\u8981\u7684 AI Agent\u3002/ The building blocks for your AI agent in every chat. / AstrBot is an AI Ag"}, {"repo": "streamlit/streamlit", "description": "Streamlit \u2014 The agent-native framework for data apps and dashboards."}]}
+
+--- Iteration 6 ---
+LLM: {"tool_name": "get_repo_stats", "tool_arguments": {"full_name": "FoundationAgents/MetaGPT"}}
+→ Calling tool: get_repo_stats({'full_name': 'FoundationAgents/MetaGPT'})
+→ Result: {"repo": "FoundationAgents/MetaGPT", "stars": 71856, "forks": 9172, "open_issues": 178, "language": "Python", "license": "MIT", "archived": false, "age_days": 1273, "days_since_push": 337, "commits_last_30d": 0, "description": "\ud83c\udf1f The Multi-Agent Framework: First AI Software Company, Towards Natural Language Programming", "topics": ["agent", "gpt", "llm", "metagpt", "multi-agent"]}
+
+--- Iteration 7 ---
+LLM: {"tool_name": "score_repo", "tool_arguments": {"full_name": "FoundationAgents/MetaGPT", "topic": "agent frameworks"}}
+→ Calling tool: score_repo({'full_name': 'FoundationAgents/MetaGPT', 'topic': 'agent frameworks'})
+→ Result: {"repo": "FoundationAgents/MetaGPT", "score": 55.7, "stars_per_month": 1693.4, "breakdown": {"popularity (25)": 24.3, "growth (15)": 12.1, "maintenance (15)": 0, "activity (10)": 0.0, "community (5)": 4.3, "health (10)": 10, "relevance (10)": 5.0, "learner_fit (10)": 0.0}}
+
+--- Iteration 8 ---
+LLM: {"tool_name": "get_repo_stats", "tool_arguments": {"full_name": "crewAIInc/crewAI"}}
+→ Calling tool: get_repo_stats({'full_name': 'crewAIInc/crewAI'})
+→ Result: {"repo": "crewAIInc/crewAI", "stars": 62232, "forks": 9644, "open_issues": 1770, "language": "Python", "license": "MIT", "archived": false, "age_days": 1155, "days_since_push": 0, "commits_last_30d": 100, "description": "Framework for orchestrating role-playing, autonomous AI agents. By fostering collaborative intelligence, CrewAI empowers agents to work together seaml", "topics": ["agents", "ai", "ai-agents", "aiagentframework", "llms"]}
+
+--- Iteration 9 ---
+LLM: {"tool_name": "score_repo", "tool_arguments": {"full_name": "crewAIInc/crewAI", "topic": "agent frameworks"}}
+→ Calling tool: score_repo({'full_name': 'crewAIInc/crewAI', 'topic': 'agent frameworks'})
+→ Result: {"repo": "crewAIInc/crewAI", "score": 81.0, "stars_per_month": 1616.4, "breakdown": {"popularity (25)": 24.0, "growth (15)": 12.0, "maintenance (15)": 15.0, "activity (10)": 10, "community (5)": 5, "health (10)": 10, "relevance (10)": 5.0, "learner_fit (10)": 0.0}}
+
+--- Iteration 10 ---
+LLM: {"tool_name": "get_repo_stats", "tool_arguments": {"full_name": "AstrBotDevs/AstrBot"}}
+→ Calling tool: get_repo_stats({'full_name': 'AstrBotDevs/AstrBot'})
+→ Result: {"repo": "AstrBotDevs/AstrBot", "stars": 48808, "forks": 3876, "open_issues": 1383, "language": "Python", "license": "AGPL-3.0", "archived": false, "age_days": 1477, "days_since_push": 0, "commits_last_30d": 100, "description": "\u5728\u4efb\u610f\u804a\u5929\u5de5\u5177\u4e2d\u6253\u9020\u4f60\u60f3\u8981\u7684 AI Agent\u3002/ The building blocks for your AI agent in every chat. / AstrBot is an AI Agent Assistant & development framework that integra", "topics": ["agent", "ai", "astrbot", "chatbot", "chatgpt", "discord", "docker", "gemini"]}
+
+--- Iteration 11 ---
+LLM: {"tool_name": "score_repo", "tool_arguments": {"full_name": "AstrBotDevs/AstrBot", "topic": "agent frameworks"}}
+→ Calling tool: score_repo({'full_name': 'AstrBotDevs/AstrBot', 'topic': 'agent frameworks'})
+→ Result: {"repo": "AstrBotDevs/AstrBot", "score": 77.2, "stars_per_month": 991.4, "breakdown": {"popularity (25)": 23.4, "growth (15)": 11.2, "maintenance (15)": 15.0, "activity (10)": 10, "community (5)": 2.6, "health (10)": 10, "relevance (10)": 5.0, "learner_fit (10)": 0.0}}
+
+--- Iteration 12 ---
+LLM: {"tool_name": "get_repo_stats", "tool_arguments": {"full_name": "streamlit/streamlit"}}
+→ Calling tool: get_repo_stats({'full_name': 'streamlit/streamlit'})
+→ Result: {"repo": "streamlit/streamlit", "stars": 46962, "forks": 4507, "open_issues": 1205, "language": "Python", "license": "Apache-2.0", "archived": false, "age_days": 2680, "days_since_push": 0, "commits_last_30d": 100, "description": "Streamlit \u2014 The agent-native framework for data apps and dashboards.", "topics": ["agents", "business-intelligence", "dashboards", "data-analysis", "data-apps", "data-science", "data-visualization", "developer-tools"]}
+
+--- Iteration 13 ---
+LLM: {"tool_name": "score_repo", "tool_arguments": {"full_name": "streamlit/streamlit", "topic": "agent frameworks"}}
+→ Calling tool: score_repo({'full_name': 'streamlit/streamlit', 'topic': 'agent frameworks'})
+→ Result: {"repo": "streamlit/streamlit", "score": 76.8, "stars_per_month": 525.7, "breakdown": {"popularity (25)": 23.4, "growth (15)": 10.2, "maintenance (15)": 15.0, "activity (10)": 10, "community (5)": 3.2, "health (10)": 10, "relevance (10)": 5.0, "learner_fit (10)": 0.0}}
+
+--- Iteration 14 ---
+LLM: {"tool_name": "get_readme", "tool_arguments": {"full_name": "crewAIInc/crewAI"}}
+→ Calling tool: get_readme({'full_name': 'crewAIInc/crewAI'})
+→ Result: {"repo": "crewAIInc/crewAI", "readme_start": "Homepage\n  \u00b7\n  Open Source\n  \u00b7\n  Docs\n  \u00b7\n  Start Cloud Trial\n  \u00b7\n  Blog\n  \u00b7\n  Forum\n  \n    \n  \n  \n    \n  \n  \n    \n  \n  \n    \n  \n  \n    \n  \n  \n    \n  \n  \n    \n  \n  \n    \n  \n### Fast and Flexible Multi-Agent Automation Framework\n> CrewAI is an open-source Python framework with high-level abstractions and low-level APIs for building production-ready multi-agent workflows.\n> It gives developers autonomous agent collaboration through Crews and precise, event-driven control through Flows.\n- **CrewAI Crews**: Optimize for autonomy and collaborative intelligence with role-based AI agents.\n- **CrewAI Flows**: Build event-driven automations that combine precise workflow control, single LLM calls, and"}
+
+--- Iteration 15 ---
+LLM: {"tool_name": "get_readme", "tool_arguments": {"full_name": "AstrBotDevs/AstrBot"}}
+→ Calling tool: get_readme({'full_name': 'AstrBotDevs/AstrBot'})
+→ Result: {"repo": "AstrBotDevs/AstrBot", "readme_start": "\u7b80\u4f53\u4e2d\u6587 \uff5c\n\u7e41\u9ad4\u4e2d\u6587 \uff5c\n\u65e5\u672c\u8a9e \uff5c\nFran\u00e7ais \uff5c\nEspa\u00f1ol \uff5c\n\u0420\u0443\u0441\u0441\u043a\u0438\u0439 \nDocumentation \uff5c\nBlog \uff5c\nRoadmap \uff5c\nIssue Tracker \uff5c\nEmail Support\nAstrBot is an open-source all-in-one Agent chatbot platform that integrates with mainstream instant messaging apps. It provides reliable and scalable conversational AI infrastructure for individuals, developers, and teams. Whether you're building a personal AI companion, intelligent customer service, automation assistant, or enterprise knowledge base, AstrBot enables you to quickly build production-ready AI applications within your IM platform workflows.\n## Key Features\n1. \ud83d\udcaf Free & Open Source.\n2. \u2728 Excellent built-in agent harness.\n3. \ud83e\udde9 [3000+ plugins](https://cloud.astrbot.app/)"}
+
+--- Iteration 16 ---
+LLM: {"tool_name": "get_readme", "tool_arguments": {"full_name": "streamlit/streamlit"}}
+→ Calling tool: get_readme({'full_name': 'streamlit/streamlit'})
+→ Result: {"repo": "streamlit/streamlit", "readme_start": "# Streamlit\n### Built in Python. Made for people and agents.\n**Streamlit is the agent-native data app framework.** Use it for dashboards, forecasting\napps, workflow apps, and any other app built around your data.\n[](https://pypi.org/project/streamlit/)\n[](https://github.com/streamlit/streamlit/stargazers)\n[](https://github.com/streamlit/streamlit/blob/develop/LICENSE)\nEach app is plain Python, written by you or your coding agent, with no separate frontend\nor API layer. Streamlit is batteries-included and takes care of the hard parts: a\nconsistent, well-designed interface, state, caching, sign-in, theming, and upgrades. Your\nteam keeps only its own logic, written in a language it already read"}
+
+--- Iteration 17 ---
+LLM: {"tool_name": "search_repos", "tool_arguments": {"topic": "multi-agent systems"}}
+→ Calling tool: search_repos({'topic': 'multi-agent systems'})
+→ Result: {"topic": "multi-agent systems", "repos": [{"repo": "ruvnet/ruflo", "description": "\ud83c\udf0a The original agent harness. Deploy intelligent multi-player swarms, coordinate autonomous workflow"}, {"repo": "deepset-ai/haystack", "description": "Open-source AI orchestration framework for building context-engineered, production-ready LLM applica"}, {"repo": "NirDiamant/GenAI_Agents", "description": "50+ tutorials and implementations for Generative AI Agent techniques, from basic conversational bots"}, {"repo": "kortix-ai/CompanyOS", "description": "Kortix CompanyOS \u2013 the open-source operating system for the AI-native company. Connect every data so"}, {"repo": "muratcankoylan/Agent-Skills-for-Context-Engineering", "description": "A comprehensive collection of Agent Skills for context engineering, multi-agent architectures, and p"}]}
+
+--- Iteration 18 ---
+LLM: {"tool_name": "get_repo_stats", "tool_arguments": {"full_name": "ruvnet/ruflo"}}
+→ Calling tool: get_repo_stats({'full_name': 'ruvnet/ruflo'})
+→ Result: {"repo": "ruvnet/ruflo", "stars": 85159, "forks": 10003, "open_issues": 693, "language": "TypeScript", "license": "MIT", "archived": false, "age_days": 570, "days_since_push": 0, "commits_last_30d": 100, "description": "\ud83c\udf0a The original agent harness. Deploy intelligent multi-player swarms, coordinate autonomous workflows, and build conversational AI systems. Features a", "topics": ["agent-memory", "agent-orchestration", "agentic-ai", "agentic-workflow", "ai-agents", "autonomous-agents", "claude", "claude-code"]}
+
+--- Iteration 19 ---
+LLM: {"tool_name": "score_repo", "tool_arguments": {"full_name": "ruvnet/ruflo", "topic": "multi-agent systems"}}
+→ Calling tool: score_repo({'full_name': 'ruvnet/ruflo', 'topic': 'multi-agent systems'})
+→ Result: {"repo": "ruvnet/ruflo", "score": 82.3, "stars_per_month": 4482.1, "breakdown": {"popularity (25)": 24.7, "growth (15)": 13.7, "maintenance (15)": 15.0, "activity (10)": 10, "community (5)": 3.9, "health (10)": 10, "relevance (10)": 5.0, "learner_fit (10)": 0.0}}
+
+--- Iteration 20 ---
+LLM: {"tool_name": "get_repo_stats", "tool_arguments": {"full_name": "deepset-ai/haystack"}}
+→ Calling tool: get_repo_stats({'full_name': 'deepset-ai/haystack'})
+→ Result: {"repo": "deepset-ai/haystack", "stars": 27325, "forks": 3658, "open_issues": 232, "language": "Python", "license": "Apache-2.0", "archived": false, "age_days": 2597, "days_since_push": 0, "commits_last_30d": 100, "description": "Open-source AI orchestration framework for building context-engineered, production-ready LLM applications. Design modular pipelines and agent workflow", "topics": ["agent-framework", "agentic-ai", "agentic-rag", "agents", "ai", "ai-agents", "context-engineering", "framework"]}
+
+--- Iteration 21 ---
+LLM: {"tool_name": "score_repo", "tool_arguments": {"full_name": "deepset-ai/haystack", "topic": "multi-agent systems"}}
+→ Calling tool: score_repo({'full_name': 'deepset-ai/haystack', 'topic': 'multi-agent systems'})
+→ Result: {"repo": "deepset-ai/haystack", "score": 71.1, "stars_per_month": 315.7, "breakdown": {"popularity (25)": 22.2, "growth (15)": 9.4, "maintenance (15)": 15.0, "activity (10)": 10, "community (5)": 4.5, "health (10)": 10, "relevance (10)": 0.0, "learner_fit (10)": 0.0}}
+
+--- Iteration 22 ---
+LLM: {"tool_name": "get_repo_stats", "tool_arguments": {"full_name": "NirDiamant/GenAI_Agents"}}
+→ Calling tool: get_repo_stats({'full_name': 'NirDiamant/GenAI_Agents'})
+→ Result: {"repo": "NirDiamant/GenAI_Agents", "stars": 25389, "forks": 4237, "open_issues": 25, "language": "Jupyter Notebook", "license": "NOASSERTION", "archived": false, "age_days": 836, "days_since_push": 30, "commits_last_30d": 0, "description": "50+ tutorials and implementations for Generative AI Agent techniques, from basic conversational bots to complex multi-agent systems.", "topics": ["agentic-ai", "agents", "ai", "ai-agents", "autonomous-agents", "genai", "generative-ai", "langchain"]}
+
+--- Iteration 23 ---
+LLM: {"tool_name": "score_repo", "tool_arguments": {"full_name": "NirDiamant/GenAI_Agents", "topic": "multi-agent systems"}}
+→ Calling tool: score_repo({'full_name': 'NirDiamant/GenAI_Agents', 'topic': 'multi-agent systems'})
+→ Result: {"repo": "NirDiamant/GenAI_Agents", "score": 70.6, "stars_per_month": 911.1, "breakdown": {"popularity (25)": 22.0, "growth (15)": 11.1, "maintenance (15)": 12.5, "activity (10)": 0.0, "community (5)": 5, "health (10)": 5, "relevance (10)": 10.0, "learner_fit (10)": 5.0}}
+
+--- Iteration 24 ---
+  [claude CLI timed out, retrying...]
+LLM: {"tool_name": "get_repo_stats", "tool_arguments": {"full_name": "kortix-ai/CompanyOS"}}
+→ Calling tool: get_repo_stats({'full_name': 'kortix-ai/CompanyOS'})
+→ Result: {"repo": "kortix-ai/CompanyOS", "stars": 20969, "forks": 3485, "open_issues": 51, "language": "TypeScript", "license": "NOASSERTION", "archived": false, "age_days": 810, "days_since_push": 0, "commits_last_30d": 0, "description": "Kortix CompanyOS \u2013 the open-source operating system for the AI-native company. Connect every data source, orchestrate agents, and keep their skills, m", "topics": ["agent-orchestration", "agent-platform", "agentic-ai", "ai", "ai-agents", "ai-assistant", "ai-workspace", "claude-cowork-alternative"]}
+
+--- Iteration 25 ---
+  [claude CLI timed out, retrying...]
+LLM: {"tool_name": "score_repo", "tool_arguments": {"full_name": "kortix-ai/CompanyOS", "topic": "multi-agent systems"}}
+→ Calling tool: score_repo({'full_name': 'kortix-ai/CompanyOS', 'topic': 'multi-agent systems'})
+→ Result: {"repo": "kortix-ai/CompanyOS", "score": 57.4, "stars_per_month": 776.6, "breakdown": {"popularity (25)": 21.6, "growth (15)": 10.8, "maintenance (15)": 15.0, "activity (10)": 0.0, "community (5)": 5, "health (10)": 5, "relevance (10)": 0.0, "learner_fit (10)": 0.0}}
+
+--- Iteration 26 ---
+LLM: {"tool_name": "get_repo_stats", "tool_arguments": {"full_name": "muratcankoylan/Agent-Skills-for-Context-Engineering"}}
+→ Calling tool: get_repo_stats({'full_name': 'muratcankoylan/Agent-Skills-for-Context-Engineering'})
+→ Result: {"repo": "muratcankoylan/Agent-Skills-for-Context-Engineering", "stars": 18573, "forks": 1537, "open_issues": 62, "language": "Python", "license": "MIT", "archived": false, "age_days": 369, "days_since_push": 1, "commits_last_30d": 8, "description": "A comprehensive collection of Agent Skills for context engineering, multi-agent architectures, and production agent systems. Use when building, optimi", "topics": []}
+
+--- Iteration 27 ---
+LLM: {"tool_name": "score_repo", "tool_arguments": {"full_name": "muratcankoylan/Agent-Skills-for-Context-Engineering", "topic": "multi-agent systems"}}
+→ Calling tool: score_repo({'full_name': 'muratcankoylan/Agent-Skills-for-Context-Engineering', 'topic': 'multi-agent systems'})
+→ Result: {"repo": "muratcankoylan/Agent-Skills-for-Context-Engineering", "score": 73.6, "stars_per_month": 1510.0, "breakdown": {"popularity (25)": 21.3, "growth (15)": 11.9, "maintenance (15)": 14.9, "activity (10)": 2.7, "community (5)": 2.8, "health (10)": 10, "relevance (10)": 10.0, "learner_fit (10)": 0.0}}
+
+--- Iteration 28 ---
+LLM: {"tool_name": "get_readme", "tool_arguments": {"full_name": "ruvnet/ruflo"}}
+→ Calling tool: get_readme({'full_name': 'ruvnet/ruflo'})
+→ Result: {"repo": "ruvnet/ruflo", "readme_start": "**An agent meta-harness for Claude Code and Codex.**\n[](https://www.npmjs.com/package/ruflo)\n[](https://opensource.org/licenses/MIT)\n[](https://github.com/ruvnet/ruflo)\n[](https://x.com/rUv)\n### ruOS Desktop\n**[Get ruOS free \u2192](https://ruos.cognitum.one/dashboard/?signup=1&utm_source=github&utm_medium=readme&utm_campaign=ruflo-readme-ruos-cta)** \u00b7 Connect it to ChatGPT or Claude via MCP: `https://ruos.cognitum.one/mcp`\n## Run your first task\nRun this in your project folder:\n```bash\nnpx ruflo@latest init\n```\nThen open Claude Code in the same folder and give it a real task, for example:\n```text\nUse a ruflo swarm to review this repo: find the riskiest module, write tests for it, and summarise w"}
+
+--- Iteration 29 ---
+LLM: {"tool_name": "get_readme", "tool_arguments": {"full_name": "muratcankoylan/Agent-Skills-for-Context-Engineering"}}
+→ Calling tool: get_readme({'full_name': 'muratcankoylan/Agent-Skills-for-Context-Engineering'})
+→ Result: {"repo": "muratcankoylan/Agent-Skills-for-Context-Engineering", "readme_start": "# Agent Skills for Context Engineering\nA collection of skills for coding agents that build and debug other agents. Give your agent a trace, the code that assembled the model's input and a failing task. Use the skills to find what went wrong, change the harness and check the result.\n[Download the 3.0 preview](https://github.com/muratcankoylan/Agent-Skills-for-Context-Engineering/releases/download/v3.0.0-rc.4/context-engineering-3.0.0-rc.4.zip) \u00b7 [Install](#install) \u00b7 [Find a skill](#find-a-skill) \u00b7 [Upgrade from version 2](CHANGELOG.md#migration-and-rollback)\n## Start with a failed run\nThree workers report that a customer received a notice. All three read the same log line, written just befor"}
+
+--- Iteration 30 ---
+LLM: {"tool_name": "get_readme", "tool_arguments": {"full_name": "deepset-ai/haystack"}}
+→ Calling tool: get_readme({'full_name': 'deepset-ai/haystack'})
+→ Result: {"repo": "deepset-ai/haystack", "readme_start": "|         |                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 "}
+
+--- Iteration 31 ---
+LLM: {"tool_name": "get_readme", "tool_arguments": {"full_name": "NirDiamant/GenAI_Agents"}}
+→ Calling tool: get_readme({'full_name': 'NirDiamant/GenAI_Agents'})
+→ Result: {"repo": "NirDiamant/GenAI_Agents", "readme_start": "**_AI Agents Made Simple_ reached #1 in Software Development, Software Engineering and Software Design Tools on Amazon.com's Kindle Store.**\nA decision guide to building AI agents that work: 28 chapters, 148 illustrations, no code.\n**[Get the book on Amazon \u2192](https://europe-west1-rag-techniques-views-tracker.cloudfunctions.net/rag-techniques-tracker?notebook=genai-agents--readme&click=launch-banner-099&target=https%3A%2F%2Fwww.amazon.com%2Fdp%2FB0HNXRSRH2%3Fmaas%3Dmaas_adg_api_580351185840460851_static_9_573%26ref_%3Daa_maas%26tag%3Dmaas%26aa_campaignid%3Dagents-en%26aa_adgroupid%3Dgithub-readme%26aa_creativeid%3Dgenai-launch-banner-099&retarget=0&text=launch-banner-099)**\n[](http://makeapu"}
+
+--- Iteration 32 ---
+LLM: {"tool_name": "search_repos", "tool_arguments": {"topic": "agent memory"}}
+→ Calling tool: search_repos({'topic': 'agent memory'})
+→ Result: {"topic": "agent memory", "repos": [{"repo": "affaan-m/ECC", "description": "The agent harness performance optimization system. Skills, instincts, memory, security, and research"}, {"repo": "bytedance/deer-flow", "description": "An open-source long-horizon SuperAgent harness that researches, codes, and creates. With the help of"}, {"repo": "ruvnet/ruflo", "description": "\ud83c\udf0a The original agent harness. Deploy intelligent multi-player swarms, coordinate autonomous workflow"}, {"repo": "hindsightai/hindsight", "description": "Hindsight: Agent Memory That Learns"}, {"repo": "mem0ai/mem0", "description": "The Memory Layer for AI Agents - Drop-in memory infrastructure for AI agents and apps. Context that "}]}
+
+--- Iteration 33 ---
+LLM: {"tool_name": "get_repo_stats", "tool_arguments": {"full_name": "affaan-m/ECC"}}
+→ Calling tool: get_repo_stats({'full_name': 'affaan-m/ECC'})
+→ Result: {"repo": "affaan-m/ECC", "stars": 328322, "forks": 47873, "open_issues": 258, "language": "JavaScript", "license": "MIT", "archived": false, "age_days": 341, "days_since_push": 1, "commits_last_30d": 100, "description": "The agent harness performance optimization system. Skills, instincts, memory, security, and research-first development for Claude Code, Codex, Opencod", "topics": ["ai-agents", "anthropic", "claude", "claude-code", "developer-tools", "llm", "mcp", "productivity"]}
+
+--- Iteration 34 ---
+LLM: {"tool_name": "score_repo", "tool_arguments": {"full_name": "affaan-m/ECC", "topic": "agent memory"}}
+→ Calling tool: score_repo({'full_name': 'affaan-m/ECC', 'topic': 'agent memory'})
+→ Result: {"repo": "affaan-m/ECC", "score": 89.8, "stars_per_month": 28884.6, "breakdown": {"popularity (25)": 25, "growth (15)": 15, "maintenance (15)": 14.9, "activity (10)": 10, "community (5)": 4.9, "health (10)": 10, "relevance (10)": 10.0, "learner_fit (10)": 0.0}}
+
+--- Iteration 35 ---
+LLM: {"tool_name": "get_repo_stats", "tool_arguments": {"full_name": "bytedance/deer-flow"}}
+→ Calling tool: get_repo_stats({'full_name': 'bytedance/deer-flow'})
+→ Result: {"repo": "bytedance/deer-flow", "stars": 86773, "forks": 12378, "open_issues": 1184, "language": "Python", "license": "MIT", "archived": false, "age_days": 597, "days_since_push": 0, "commits_last_30d": 100, "description": "An open-source long-horizon SuperAgent harness that researches, codes, and creates. With the help of sandboxes, memories, tools, skill, subagents and ", "topics": ["agent", "agentic", "agentic-framework", "agentic-workflow", "ai", "ai-agents", "deep-research", "harness"]}
+
+--- Iteration 36 ---
+LLM: {"tool_name": "score_repo", "tool_arguments": {"full_name": "bytedance/deer-flow", "topic": "agent memory"}}
+→ Calling tool: score_repo({'full_name': 'bytedance/deer-flow', 'topic': 'agent memory'})
+→ Result: {"repo": "bytedance/deer-flow", "score": 83.1, "stars_per_month": 4360.5, "breakdown": {"popularity (25)": 24.7, "growth (15)": 13.6, "maintenance (15)": 15.0, "activity (10)": 10, "community (5)": 4.8, "health (10)": 10, "relevance (10)": 5.0, "learner_fit (10)": 0.0}}
+
+--- Iteration 37 ---
+LLM: {"tool_name": "score_repo", "tool_arguments": {"full_name": "ruvnet/ruflo", "topic": "agent memory"}}
+→ Calling tool: score_repo({'full_name': 'ruvnet/ruflo', 'topic': 'agent memory'})
+→ Result: {"repo": "ruvnet/ruflo", "score": 87.3, "stars_per_month": 4482.1, "breakdown": {"popularity (25)": 24.7, "growth (15)": 13.7, "maintenance (15)": 15.0, "activity (10)": 10, "community (5)": 3.9, "health (10)": 10, "relevance (10)": 10.0, "learner_fit (10)": 0.0}}
+
+--- Iteration 38 ---
+LLM: {"tool_name": "get_repo_stats", "tool_arguments": {"full_name": "hindsightai/hindsight"}}
+→ Calling tool: get_repo_stats({'full_name': 'hindsightai/hindsight'})
+→ Result: {"repo": "hindsightai/hindsight", "stars": 76302, "forks": 9302, "open_issues": 263, "language": "Python", "license": "MIT", "archived": false, "age_days": 420, "days_since_push": 0, "commits_last_30d": 100, "description": "Hindsight: Agent Memory That Learns", "topics": ["agentic-ai", "agents", "ai-memory", "memory"]}
+
+--- Iteration 39 ---
+LLM: {"tool_name": "score_repo", "tool_arguments": {"full_name": "hindsightai/hindsight", "topic": "agent memory"}}
+→ Calling tool: score_repo({'full_name': 'hindsightai/hindsight', 'topic': 'agent memory'})
+→ Result: {"repo": "hindsightai/hindsight", "score": 92.5, "stars_per_month": 5450.1, "breakdown": {"popularity (25)": 24.4, "growth (15)": 14.0, "maintenance (15)": 15.0, "activity (10)": 10, "community (5)": 4.1, "health (10)": 10, "relevance (10)": 10.0, "learner_fit (10)": 5.0}}
+
+--- Iteration 40 ---
+LLM: {"tool_name": "get_repo_stats", "tool_arguments": {"full_name": "mem0ai/mem0"}}
+→ Calling tool: get_repo_stats({'full_name': 'mem0ai/mem0'})
+→ Result: {"repo": "mem0ai/mem0", "stars": 70959, "forks": 8492, "open_issues": 1277, "language": "Python", "license": "Apache-2.0", "archived": false, "age_days": 1283, "days_since_push": 8, "commits_last_30d": 6, "description": "The Memory Layer for AI Agents - Drop-in memory infrastructure for AI agents and apps. Context that persists. Built for production.", "topics": ["agentic-memory", "agentic-memory-system", "agents", "ai", "ai-agents", "chatgpt", "genai", "llm"]}
+
+--- Iteration 41 ---
+LLM: {"tool_name": "score_repo", "tool_arguments": {"full_name": "mem0ai/mem0", "topic": "agent memory"}}
+→ Calling tool: score_repo({'full_name': 'mem0ai/mem0', 'topic': 'agent memory'})
+→ Result: {"repo": "mem0ai/mem0", "score": 76.7, "stars_per_month": 1659.2, "breakdown": {"popularity (25)": 24.3, "growth (15)": 12.1, "maintenance (15)": 14.3, "activity (10)": 2.0, "community (5)": 4.0, "health (10)": 10, "relevance (10)": 10.0, "learner_fit (10)": 0.0}}
+
+--- Iteration 42 ---
+LLM: {"tool_name": "get_readme", "tool_arguments": {"full_name": "hindsightai/hindsight"}}
+→ Calling tool: get_readme({'full_name': 'hindsightai/hindsight'})
+→ Result: {"repo": "hindsightai/hindsight", "readme_start": "[Documentation](https://hindsight.ai/oss) \u2022 [Integrations](https://hindsight.ai/oss/integrations) \u2022 [Cookbook](https://hindsight.ai/oss/cookbook) \u2022 [Benchmarks](https://benchmarks.hindsight.ai/) \u2022 [Paper](https://arxiv.org/abs/2512.12818) \u2022 [Hindsight Cloud](https://ui.hindsight.ai)\n[](https://github.com/hindsightai/hindsight/actions/workflows/release.yml)\n[](https://pypi.org/project/hindsight-api/)\n[](https://pypi.org/project/hindsight-client/)\n[](https://www.npmjs.com/package/@vectorize-io/hindsight-client)\n[](https://hindsight.ai/slack)\n[](https://opensource.org/licenses/MIT)\n  \n---\n## What is Hindsight?\nHindsight\u2122 is the [most popular open source agent memory](https://hindsight.ai/oss/bl"}
+
+--- Iteration 43 ---
+LLM: {"tool_name": "get_readme", "tool_arguments": {"full_name": "affaan-m/ECC"}}
+→ Calling tool: get_readme({'full_name': 'affaan-m/ECC'})
+→ Result: {"repo": "affaan-m/ECC", "readme_start": "Language:\n  English |\n  \u0627\u0644\u0639\u0631\u0628\u064a\u0629 |\n  Portugu\u00eas (Brasil) |\n  \u7b80\u4f53\u4e2d\u6587 |\n  \u7e41\u9ad4\u4e2d\u6587 |\n  \u65e5\u672c\u8a9e |\n  \ud55c\uad6d\uc5b4 |\n  T\u00fcrk\u00e7e |\n  \u0420\u0443\u0441\u0441\u043a\u0438\u0439 |\n  Ti\u1ebfng Vi\u1ec7t |\n  \u0e44\u0e17\u0e22 |\n  Deutsch |\n  Espa\u00f1ol |\n  \u0423\u043a\u0440\u0430\u0457\u043d\u0441\u044c\u043a\u0430 |\n  Polski |\n  \u09ac\u09be\u0982\u09b2\u09be |\n  Italiano |\n  Fran\u00e7ais\n  \n  \n  \n  \n  \n  \n  \n  \n  \n  \n  \n  \n  \n  \n  \n  \n  \n> [!WARNING]\n> **Official sources only.** Install ECC only from verified channels: the GitHub repository [github.com/affaan-m/ECC](https://github.com/affaan-m/ECC), the npm packages [`ecc-universal`](https://www.npmjs.com/package/ecc-universal) and [`ecc-agentshield`](https://www.npmjs.com/package/ecc-agentshield), the [GitHub App](https://github.com/apps/ecc-tools), the plugin slug `ecc@ecc`, and the project website [ecc.to"}
+
+--- Iteration 44 ---
+LLM: {"tool_name": "get_readme", "tool_arguments": {"full_name": "mem0ai/mem0"}}
+→ Calling tool: get_readme({'full_name': 'mem0ai/mem0'})
+→ Result: {"repo": "mem0ai/mem0", "readme_start": "Learn more\n  \u00b7\n  Join Discord\n  \u00b7\n  Demo\n  \n    \n  \n  \n    \n  \n  \n    \n  \n  \n    \n  \n  \n    \n  \n  \n    \n  \n  \ud83d\udcc4 Benchmarking Mem0's token-efficient memory algorithm \u2192\n## New Memory Algorithm (April 2026)\n| Benchmark | Old | New  | Tokens  | Latency p50  |\n| --- | --- | --- | --- | --- |\n| **LoCoMo** | 71.4 | **92.5** | 7.0K  | 0.88s  |\n| **LongMemEval** | 67.8 | **94.4** | 6.8K  | 1.09s  |\n| **BEAM (1M)** | \u2014 | **64.1** | 6.7K  | 1.00s  |\n| **BEAM (10M)** | \u2014 | **48.6** | 6.9K  | 1.05s  |\nAll benchmarks run on the same production-representative model stack. Single-pass retrieval (one call, no agentic loops) at a top_200 retrieval budget. Scores reflect Mem0's managed platform, which includes "}
+
+--- Iteration 45 ---
+LLM: {"tool_name": "save_report", "tool_arguments": {"filename": "agent_learning_report.md", "content": "# GitHub Topic Scout Report: learning AI agents by reading code\n\nReader profile: beginner who wants to learn by reading code and following tutorials.\n\n## Topic 1: agent frameworks\n\n| Rank | Repo | Score | Stars | Notes |\n|---|---|---|---|---|\n| 1 | crewAIInc/crewAI | 81.0 | 62,232 | Python, MIT, very active (100 commits in 30d), role-based agents (Crews) and event-driven Flows |\n| 2 | AstrBotDevs/AstrBot | 77.2 | 48,808 | Chatbot platform for messaging apps, AGPL-3.0, more of a product than a tutorial |\n| 3 | streamlit/streamlit | 76.8 | 46,962 | Data-app framework, not an agent framework |\n| 4 | obra/superpowers | 73.2 | 343,408 | Shell, a skills and methodology repo for coding agents |\n| 5 | FoundationAgents/MetaGPT | 55.7 | 71,856 | Multi-agent framework, but last push was 337 days ago |\n\n**Recommendation: crewAIInc/crewAI.** It has the top score and is actively maintained. Its README explains Crews and Flows in plain terms and points to docs. It is plain Python with a small set of core concepts (agent, task, crew), so it is a reasonable first framework to read. Caveat: the repo is large (1,770 open issues), and none of the five repos scored well on learner_fit.\n\n## Topic 2: multi-agent systems\n\n| Rank | Repo | Score | Stars | Notes |\n|---|---|---|---|---|\n| 1 | ruvnet/ruflo | 82.3 | 85,159 | TypeScript harness for Claude Code and Codex, product-style |\n| 2 | muratcankoylan/Agent-Skills-for-Context-Engineering | 73.6 | 18,573 | Skills for coding agents that debug other agents, advanced |\n| 3 | deepset-ai/haystack | 71.1 | 27,325 | Production LLM orchestration framework, relevance scored 0 |\n| 4 | NirDiamant/GenAI_Agents | 70.6 | 25,389 | 50+ tutorials and notebooks, from basic bots to multi-agent systems |\n| 5 | kortix-ai/CompanyOS | 57.4 | 20,969 | Agent platform for companies, relevance scored 0 |\n\n**Recommendation: NirDiamant/GenAI_Agents.** It ranks 4th on raw score, but it is the only repo here built as a tutorial collection, with the highest relevance (10) and the only non-zero learner_fit (5). It is the best fit for learning by reading code. The 1st-ranked ruflo is a meta-harness to use, not a codebase to learn from. Caveats: no commits in the last 30 days (last push 30 days ago), the license is listed as NOASSERTION, and the README promotes a paid book.\n\n## Topic 3: agent memory\n\n| Rank | Repo | Score | Stars | Notes |\n|---|---|---|---|---|\n| 1 | hindsightai/hindsight | 92.5 | 76,302 | Python, MIT, docs, cookbook and paper, very active |\n| 2 | affaan-m/ECC | 89.8 | 328,322 | Harness optimization system covering skills and memory, broad scope |\n| 3 | ruvnet/ruflo | 87.3 | 85,159 | Meta-harness with agent memory among its features |\n| 4 | bytedance/deer-flow | 83.1 | 86,773 | Long-horizon SuperAgent harness, memory is one part |\n| 5 | mem0ai/mem0 | 76.7 | 70,959 | Memory layer for agents, Python, Apache-2.0, benchmarks in README |\n\n**Recommendation: hindsightai/hindsight.** It has the top score and is the most focused on memory itself. It has a cookbook and docs for learning, plus a paper explaining the design. The three repos just below it (ECC, ruflo, deer-flow) are broad harnesses where memory is only one feature. Runner-up: mem0ai/mem0, a simpler drop-in memory layer that is easier to read as a first example, but its score is lower because of less recent activity.\n\n## Suggested learning order\n1. crewAI, to learn what an agent framework looks like.\n2. GenAI_Agents, to work through multi-agent tutorials in notebooks.\n3. hindsight (or mem0), to add memory to your agents.\n\nNote: scores favour popularity and activity. learner_fit carries only 10 of 100 points, so the recommendations also weigh the README content."}}
+→ Calling tool: save_report({'filename': 'agent_learning_report.md', 'content': '# GitHub Topic Scout Report: learning AI agents by reading code\n\nReader profile: beginner who wants to learn by reading code and following tutorials.\n\n## Topic 1: agent frameworks\n\n| Rank | Repo | Score | Stars | Notes |\n|---|---|---|---|---|\n| 1 | crewAIInc/crewAI | 81.0 | 62,232 | Python, MIT, very active (100 commits in 30d), role-based agents (Crews) and event-driven Flows |\n| 2 | AstrBotDevs/AstrBot | 77.2 | 48,808 | Chatbot platform for messaging apps, AGPL-3.0, more of a product than a tutorial |\n| 3 | streamlit/streamlit | 76.8 | 46,962 | Data-app framework, not an agent framework |\n| 4 | obra/superpowers | 73.2 | 343,408 | Shell, a skills and methodology repo for coding agents |\n| 5 | FoundationAgents/MetaGPT | 55.7 | 71,856 | Multi-agent framework, but last push was 337 days ago |\n\n**Recommendation: crewAIInc/crewAI.** It has the top score and is actively maintained. Its README explains Crews and Flows in plain terms and points to docs. It is plain Python with a small set of core concepts (agent, task, crew), so it is a reasonable first framework to read. Caveat: the repo is large (1,770 open issues), and none of the five repos scored well on learner_fit.\n\n## Topic 2: multi-agent systems\n\n| Rank | Repo | Score | Stars | Notes |\n|---|---|---|---|---|\n| 1 | ruvnet/ruflo | 82.3 | 85,159 | TypeScript harness for Claude Code and Codex, product-style |\n| 2 | muratcankoylan/Agent-Skills-for-Context-Engineering | 73.6 | 18,573 | Skills for coding agents that debug other agents, advanced |\n| 3 | deepset-ai/haystack | 71.1 | 27,325 | Production LLM orchestration framework, relevance scored 0 |\n| 4 | NirDiamant/GenAI_Agents | 70.6 | 25,389 | 50+ tutorials and notebooks, from basic bots to multi-agent systems |\n| 5 | kortix-ai/CompanyOS | 57.4 | 20,969 | Agent platform for companies, relevance scored 0 |\n\n**Recommendation: NirDiamant/GenAI_Agents.** It ranks 4th on raw score, but it is the only repo here built as a tutorial collection, with the highest relevance (10) and the only non-zero learner_fit (5). It is the best fit for learning by reading code. The 1st-ranked ruflo is a meta-harness to use, not a codebase to learn from. Caveats: no commits in the last 30 days (last push 30 days ago), the license is listed as NOASSERTION, and the README promotes a paid book.\n\n## Topic 3: agent memory\n\n| Rank | Repo | Score | Stars | Notes |\n|---|---|---|---|---|\n| 1 | hindsightai/hindsight | 92.5 | 76,302 | Python, MIT, docs, cookbook and paper, very active |\n| 2 | affaan-m/ECC | 89.8 | 328,322 | Harness optimization system covering skills and memory, broad scope |\n| 3 | ruvnet/ruflo | 87.3 | 85,159 | Meta-harness with agent memory among its features |\n| 4 | bytedance/deer-flow | 83.1 | 86,773 | Long-horizon SuperAgent harness, memory is one part |\n| 5 | mem0ai/mem0 | 76.7 | 70,959 | Memory layer for agents, Python, Apache-2.0, benchmarks in README |\n\n**Recommendation: hindsightai/hindsight.** It has the top score and is the most focused on memory itself. It has a cookbook and docs for learning, plus a paper explaining the design. The three repos just below it (ECC, ruflo, deer-flow) are broad harnesses where memory is only one feature. Runner-up: mem0ai/mem0, a simpler drop-in memory layer that is easier to read as a first example, but its score is lower because of less recent activity.\n\n## Suggested learning order\n1. crewAI, to learn what an agent framework looks like.\n2. GenAI_Agents, to work through multi-agent tutorials in notebooks.\n3. hindsight (or mem0), to add memory to your agents.\n\nNote: scores favour popularity and activity. learner_fit carries only 10 of 100 points, so the recommendations also weigh the README content.'})
+→ Result: {"saved": "reports\\agent_learning_report.md", "chars": 3688}
+
+--- Iteration 46 ---
+LLM: {"answer": "Report saved to reports/agent_learning_report.md.\n\n## Topic 1: agent frameworks\n| Rank | Repo | Score |\n|---|---|---|\n| 1 | crewAIInc/crewAI | 81.0 |\n| 2 | AstrBotDevs/AstrBot | 77.2 |\n| 3 | streamlit/streamlit | 76.8 |\n| 4 | obra/superpowers | 73.2 |\n| 5 | FoundationAgents/MetaGPT | 55.7 |\n\nRecommendation: crewAIInc/crewAI. It has the top score and is very active. Its README explains Crews and Flows in plain terms and links to docs. It is plain Python with a few core concepts (agent, task, crew), so it is a reasonable first framework to read. Caveat: none of the five repos scored well on learner_fit, and streamlit is a data-app framework rather than an agent framework.\n\n## Topic 2: multi-agent systems\n| Rank | Repo | Score |\n|---|---|---|\n| 1 | ruvnet/ruflo | 82.3 |\n| 2 | muratcankoylan/Agent-Skills-for-Context-Engineering | 73.6 |\n| 3 | deepset-ai/haystack | 71.1 |\n| 4 | NirDiamant/GenAI_Agents | 70.6 |\n| 5 | kortix-ai/CompanyOS | 57.4 |\n\nRecommendation: NirDiamant/GenAI_Agents. It ranks 4th on raw score, but it is the only tutorial collection here (50+ tutorials, from basic bots to multi-agent systems). It has the highest relevance (10) and the only non-zero learner_fit (5), so it suits learning by reading code. The top-ranked ruflo is a meta-harness to use, not a codebase to learn from. Caveats: no commits in the last 30 days, the license shows as NOASSERTION, and the README promotes a paid book.\n\n## Topic 3: agent memory\n| Rank | Repo | Score |\n|---|---|---|\n| 1 | hindsightai/hindsight | 92.5 |\n| 2 | affaan-m/ECC | 89.8 |\n| 3 | ruvnet/ruflo | 87.3 |\n| 4 | bytedance/deer-flow | 83.1 |\n| 5 | mem0ai/mem0 | 76.7 |\n\nRecommendation: hindsightai/hindsight. It has the top score and is the most focused on memory itself, with docs, a cookbook and a paper explaining the design. ECC, ruflo and deer-flow are broad harnesses where memory is only one feature. Runner-up: mem0ai/mem0, a simpler drop-in memory layer that may be easier to read as a first example, but it scores lower because of less recent activity.\n\n## Suggested learning order\n1. crewAI, to see what an agent framework looks like.\n2. GenAI_Agents, to work through multi-agent tutorials in notebooks.\n3. hindsight (or mem0), to add memory to your agents.\n\nNote: scores weight popularity and activity heavily, and learner_fit is only 10 of 100 points. The recommendations therefore also draw on the README content."}
+
+============================================================
+  Agent Answer: Report saved to reports/agent_learning_report.md.
+
+## Topic 1: agent frameworks
+| Rank | Repo | Score |
+|---|---|---|
+| 1 | crewAIInc/crewAI | 81.0 |
+| 2 | AstrBotDevs/AstrBot | 77.2 |
+| 3 | streamlit/streamlit | 76.8 |
+| 4 | obra/superpowers | 73.2 |
+| 5 | FoundationAgents/MetaGPT | 55.7 |
+
+Recommendation: crewAIInc/crewAI. It has the top score and is very active. Its README explains Crews and Flows in plain terms and links to docs. It is plain Python with a few core concepts (agent, task, crew), so it is a reasonable first framework to read. Caveat: none of the five repos scored well on learner_fit, and streamlit is a data-app framework rather than an agent framework.
+
+## Topic 2: multi-agent systems
+| Rank | Repo | Score |
+|---|---|---|
+| 1 | ruvnet/ruflo | 82.3 |
+| 2 | muratcankoylan/Agent-Skills-for-Context-Engineering | 73.6 |
+| 3 | deepset-ai/haystack | 71.1 |
+| 4 | NirDiamant/GenAI_Agents | 70.6 |
+| 5 | kortix-ai/CompanyOS | 57.4 |
+
+Recommendation: NirDiamant/GenAI_Agents. It ranks 4th on raw score, but it is the only tutorial collection here (50+ tutorials, from basic bots to multi-agent systems). It has the highest relevance (10) and the only non-zero learner_fit (5), so it suits learning by reading code. The top-ranked ruflo is a meta-harness to use, not a codebase to learn from. Caveats: no commits in the last 30 days, the license shows as NOASSERTION, and the README promotes a paid book.
+
+## Topic 3: agent memory
+| Rank | Repo | Score |
+|---|---|---|
+| 1 | hindsightai/hindsight | 92.5 |
+| 2 | affaan-m/ECC | 89.8 |
+| 3 | ruvnet/ruflo | 87.3 |
+| 4 | bytedance/deer-flow | 83.1 |
+| 5 | mem0ai/mem0 | 76.7 |
+
+Recommendation: hindsightai/hindsight. It has the top score and is the most focused on memory itself, with docs, a cookbook and a paper explaining the design. ECC, ruflo and deer-flow are broad harnesses where memory is only one feature. Runner-up: mem0ai/mem0, a simpler drop-in memory layer that may be easier to read as a first example, but it scores lower because of less recent activity.
+
+## Suggested learning order
+1. crewAI, to see what an agent framework looks like.
+2. GenAI_Agents, to work through multi-agent tutorials in notebooks.
+3. hindsight (or mem0), to add memory to your agents.
+
+Note: scores weight popularity and activity heavily, and learner_fit is only 10 of 100 points. The recommendations therefore also draw on the README content.
+============================================================
