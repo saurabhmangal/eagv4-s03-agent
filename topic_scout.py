@@ -159,6 +159,7 @@ def calculate(expression: str) -> str:
         return json.dumps({"error": f"Calculation failed: {str(e)}"})
 
 
+PROGRESS = {"topics": [], "searched": {}, "scored": set(), "readmes": set(), "saved": False}
 STATS_CACHE = {}  # full_name -> stats, so score_repo can reuse what get_repo_stats fetched
 
 
@@ -178,6 +179,8 @@ def split_topics(query: str) -> str:
     Uses the LLM for understanding natural language; falls back to simple rules if that fails."""
     topics, method = [], "llm"
     try:
+        if MOCK:
+            raise RuntimeError("mock mode: use rules")
         prompt = (
             "Extract the distinct technical topics from the user's request, as short GitHub search keyword "
             "phrases (2-4 words each, no filler words, do NOT include words like tutorial/beginner/best). Maximum 3 topics (merge overlapping ones). "
@@ -194,6 +197,7 @@ def split_topics(query: str) -> str:
     topics = topics[:3]
     if not topics:
         return json.dumps({"error": "Could not find any topic in the query"})
+    PROGRESS["topics"] = topics
     return json.dumps({"query": query, "topics": topics, "method": method})
 
 
@@ -226,6 +230,7 @@ def search_repos(topic: str) -> str:
             if _relevance(topic, text) >= 0.5:  # drop off-topic hits (e.g. a SQL dump matching 'tutorial')
                 repos.append({"repo": i["full_name"], "description": (i.get("description") or "")[:100]})
         repos = repos[:5]
+        PROGRESS["searched"][topic] = [r["repo"] for r in repos]
         if repos:
             return json.dumps({"topic": topic, "repos": repos})
         return json.dumps({"error": f"No relevant repos found for {topic}"})
@@ -286,6 +291,7 @@ def score_repo(full_name: str, topic: str = "") -> str:
         "learner_fit (10)": 10 * min(1, learner_hits / 2),
     }
     breakdown = {k: round(v, 1) for k, v in breakdown.items()}
+    PROGRESS["scored"].add(full_name)
     return json.dumps({"repo": full_name, "score": round(sum(breakdown.values()), 1),
                        "stars_per_month": round(stars_per_month, 1), "breakdown": breakdown})
 
@@ -300,6 +306,7 @@ def get_readme(full_name: str) -> str:
         with urllib.request.urlopen(req, timeout=20) as resp:
             text = resp.read().decode("utf-8", errors="replace")
         text = re.sub(r"<[^>]+>|!\[[^\]]*\]\([^)]*\)", "", text)  # drop html tags / images
+        PROGRESS["readmes"].add(full_name)
         return json.dumps({"repo": full_name, "readme_start": re.sub(r"\n{2,}", "\n", text).strip()[:700]})
     except Exception as e:
         return json.dumps({"error": f"No README for {full_name}: {str(e)}"})
@@ -312,6 +319,7 @@ def save_report(filename: str, content: str) -> str:
         path = os.path.join("reports", os.path.basename(filename))
         with open(path, "w", encoding="utf-8") as f:
             f.write(content)
+        PROGRESS["saved"] = True
         return json.dumps({"saved": path, "chars": len(content)})
     except Exception as e:
         return json.dumps({"error": f"Could not save report: {str(e)}"})
@@ -362,10 +370,30 @@ def parse_llm_response(text: str) -> dict:
 
 
 # ============================================================
+# Completeness guard - an LLM may stop early and invent the rest, so the code checks the work was done
+# ============================================================
+
+def missing_work() -> str:
+    """Return what the agent still has to do before it may give a final answer ('' if complete)"""
+    p = PROGRESS
+    if not p["topics"]:
+        return "You have not called split_topics yet."
+    todo = []
+    for t in p["topics"]:
+        if t not in p["searched"]:
+            todo.append(f'search_repos("{t}")')
+        else:
+            todo += [f"get_repo_stats + score_repo for {r}" for r in p["searched"][t] if r not in p["scored"]]
+    if not p["saved"] and not todo:
+        todo.append("save_report")
+    return "; ".join(todo[:6])
+
+
+# ============================================================
 # The Agent Loop
 # ============================================================
 
-def run_agent(user_query: str, max_iterations: int = 70, verbose: bool = True):
+def run_agent(user_query: str, max_iterations: int = 90, verbose: bool = True):
     """
     User query -> LLM -> [Tool call -> Result -> LLM]* -> Final answer
     Multiple topics need many iterations (stats + score per repo, readmes, report).
@@ -408,6 +436,14 @@ def run_agent(user_query: str, max_iterations: int = 70, verbose: bool = True):
                 print("Asking LLM to retry...")
             messages.append({"role": "assistant", "content": response_text})
             messages.append({"role": "user", "content": "Please respond with valid JSON only. No markdown, no extra text."})
+            continue
+
+        if "answer" in parsed and not MOCK and missing_work():
+            todo = missing_work()
+            if verbose:
+                print(f"\u2192 Answer rejected - work not finished. Still to do: {todo}")
+            messages.append({"role": "assistant", "content": response_text})
+            messages.append({"role": "user", "content": f"You cannot answer yet - you must not invent data. Still to do: {todo}. Continue with tool calls."})
             continue
 
         if "answer" in parsed:

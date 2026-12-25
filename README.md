@@ -37,7 +37,8 @@ python topic_scout.py --mock                                                    
 
 ## Proof
 - `demo/sample_run_claude_cli.txt` and `demo/sample_run_beginner_query_v2.txt` (46 iterations) - full real runs
-- `reports/` - report written by the agent
+- `reports/` - reports written by the agent
+- `demo/sample_run_gemini_beginner_query.txt` - real Gemini run (41 iterations). `demo/_bad_gemini_run_hallucinated.txt` is an earlier Gemini run where the model stopped early and invented two topics - this is why `missing_work()` guards the final answer.
 
 ## Layout
 - `topic_scout.py` - the assignment
