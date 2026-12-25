@@ -1,0 +1,14 @@
+{
+  "manifest_version": 3,
+  "name": "GitHub Topic Scout Agent",
+  "version": "1.0.0",
+  "description": "An agentic AI plugin: ask in plain English, it finds, scores and recommends GitHub repos in a tool-calling loop (Gemini + GitHub API).",
+  "permissions": ["storage", "sidePanel"],
+  "host_permissions": [
+    "https://api.github.com/*",
+    "https://generativelanguage.googleapis.com/*"
+  ],
+  "background": { "service_worker": "background.js" },
+  "side_panel": { "default_path": "sidepanel.html" },
+  "action": { "default_title": "Open Topic Scout Agent" }
+}
