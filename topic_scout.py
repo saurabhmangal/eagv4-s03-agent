@@ -235,7 +235,7 @@ def search_repos(topic: str) -> str:
             return json.dumps({"topic": topic, "repos": repos})
         return json.dumps({"error": f"No relevant repos found for {topic}"})
     except Exception as e:
-        return json.dumps({"error": f"Search failed: {str(e)}"})
+        return json.dumps({"error": f"Search failed: {str(e)}. If this says 403/rate limit, wait a minute or set GITHUB_TOKEN; otherwise try a shorter topic."})
 
 
 def get_repo_stats(full_name: str) -> str:
@@ -269,7 +269,7 @@ def get_repo_stats(full_name: str) -> str:
         STATS_CACHE[full_name] = stats
         return json.dumps(stats)
     except Exception as e:
-        return json.dumps({"error": f"Could not fetch {full_name}: {str(e)}"})
+        return json.dumps({"error": f"Could not fetch {full_name}: {str(e)}. full_name must look like 'owner/repo' and come from search_repos; 403 means GitHub rate limit."})
 
 
 def score_repo(full_name: str, topic: str = "") -> str:
@@ -309,7 +309,7 @@ def get_readme(full_name: str) -> str:
         PROGRESS["readmes"].add(full_name)
         return json.dumps({"repo": full_name, "readme_start": re.sub(r"\n{2,}", "\n", text).strip()[:700]})
     except Exception as e:
-        return json.dumps({"error": f"No README for {full_name}: {str(e)}"})
+        return json.dumps({"error": f"No README for {full_name}: {str(e)}. Judge it from its description and topics instead."})
 
 
 def save_report(filename: str, content: str) -> str:
@@ -324,6 +324,17 @@ def save_report(filename: str, content: str) -> str:
     except Exception as e:
         return json.dumps({"error": f"Could not save report: {str(e)}"})
 
+
+# Tool schemas - name, description and typed arguments for each tool (also validated in the agent loop)
+TOOL_SCHEMAS = {
+    "split_topics":   {"description": "Split a free-form query into distinct GitHub search topics", "args": {"query": "str"}},
+    "search_repos":   {"description": "Top 5 relevant, non-archived, non-fork repos for ONE topic", "args": {"topic": "str"}},
+    "get_repo_stats": {"description": "Stars, forks, issues, license, age, last push, commits in 30 days", "args": {"full_name": "str 'owner/repo'"}},
+    "score_repo":     {"description": "0-100 score on 8 criteria; needs get_repo_stats first", "args": {"full_name": "str 'owner/repo'", "topic": "str (optional)"}},
+    "get_readme":     {"description": "First 700 chars of a repo's README", "args": {"full_name": "str 'owner/repo'"}},
+    "calculate":      {"description": "Evaluate a Python maths expression", "args": {"expression": "str"}},
+    "save_report":    {"description": "Save a markdown report to reports/", "args": {"filename": "str", "content": "str"}},
+}
 
 # Tool registry — maps tool names to functions
 tools = {
@@ -468,10 +479,15 @@ def run_agent(user_query: str, max_iterations: int = 90, verbose: bool = True):
                 messages.append({"role": "tool", "content": error_msg})
                 continue
 
-            try:
-                tool_result = tools[tool_name](**tool_args)
-            except TypeError as e:
-                tool_result = json.dumps({"error": f"Bad arguments for {tool_name}: {e}"})
+            required = [a for a in TOOL_SCHEMAS[tool_name]["args"] if "optional" not in TOOL_SCHEMAS[tool_name]["args"][a]]
+            missing = [a for a in required if a not in tool_args]
+            if missing:
+                tool_result = json.dumps({"error": f"{tool_name} is missing argument(s) {missing}. Schema: {TOOL_SCHEMAS[tool_name]['args']}"})
+            else:
+                try:
+                    tool_result = tools[tool_name](**tool_args)
+                except TypeError as e:
+                    tool_result = json.dumps({"error": f"Bad arguments for {tool_name}: {e}. Schema: {TOOL_SCHEMAS[tool_name]['args']}"})
             if verbose:
                 print(f"→ Result: {tool_result}")
 
