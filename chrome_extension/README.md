@@ -21,4 +21,5 @@ until every topic is searched and every repo scored) -> **Final answer** + *Down
 - `agent.js` - the agent: system prompt, 7 tools with schemas, JSON parser, completeness guard, loop, Gemini caller
 - `sidepanel.html/.css/.js` - UI that renders the event stream
 - `background.js` - opens the side panel on icon click
+- `run_live.mjs` - run the same agent core in Node with real Gemini (reads ../.env); log in `../demo/extension_run_gemini.txt`
 - `test_agent.mjs` - Node test: scripted LLM + real GitHub calls (`node test_agent.mjs`)
