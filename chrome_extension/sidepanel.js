@@ -34,9 +34,15 @@ for (const q of EXAMPLES) {
 const NOT_OWNERS = new Set(["settings", "features", "topics", "orgs", "marketplace", "explore", "notifications", "login", "sponsors", "pulls", "issues", "new", "search", "trending", "collections", "about", "pricing"]);
 async function detectPage() {
   try {
-    const [tab] = await chrome.tabs.query({ active: true, lastFocusedWindow: true });
-    const m = tab && tab.url && tab.url.match(/^https:\/\/github\.com\/([\w.-]+)\/([\w.-]+)/);
-    if (!m || NOT_OWNERS.has(m[1].toLowerCase())) { viewed = null; $("pageBar").hidden = true; return; }
+    // Active tab of every normal browser window: in the real side panel this is just the current window's tab;
+    // if the panel is opened in its own window, we still find the GitHub repo tab next to it.
+    const tabs = await chrome.tabs.query({ active: true, windowType: "normal" });
+    let m = null;
+    for (const t of tabs) {
+      const mm = t.url && t.url.match(/^https:\/\/github\.com\/([\w.-]+)\/([\w.-]+)/);
+      if (mm && !NOT_OWNERS.has(mm[1].toLowerCase())) { m = mm; break; }
+    }
+    if (!m) { viewed = null; $("pageBar").hidden = true; return; }
     const full = `${m[1]}/${m[2]}`;
     if (viewed && viewed.full === full) return;
     const headers = { Accept: "application/vnd.github+json" };
