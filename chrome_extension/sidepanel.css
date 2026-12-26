@@ -34,3 +34,4 @@ button:disabled { opacity:.45; cursor:default; }
 
 .pagebar { display:flex; align-items:center; justify-content:space-between; gap:8px; background:var(--panel); border:1px solid var(--accent); border-radius:8px; padding:7px 10px; margin-bottom:10px; }
 .pagebar b { color:var(--accent); word-break:break-all; }
+[hidden] { display: none !important; }

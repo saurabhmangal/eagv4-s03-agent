@@ -45,7 +45,7 @@ with sync_playwright() as p:
     t0 = time.time()
     pg.goto(f"chrome-extension://{ext_id}/sidepanel.html")
     pg.evaluate("([k,m,g]) => chrome.storage.local.set({apiKey:k, model:m, ghToken:g})", [KEY, MODEL, GH])
-    pg.reload(); pg.wait_for_timeout(2500)          # settings visible (key is masked)
+    pg.reload(); pg.evaluate("document.getElementById('settings').open = true"); pg.wait_for_timeout(2500)  # settings visible (key is masked)
     pg.click("#saveSettings"); pg.wait_for_timeout(1500)
     pg.evaluate("document.getElementById('settings').open = false"); pg.wait_for_timeout(1000)
     pg.click(".chip >> nth=%d" % QUERY_CHIP); pg.wait_for_timeout(2500)
