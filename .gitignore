@@ -1,2 +1,6 @@
 .env
 __pycache__/
+demo_video/raw/
+demo_video/*.mp4
+demo_video/*.txt
+demo_video/_*/
