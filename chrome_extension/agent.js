@@ -47,6 +47,8 @@ If you have the final answer:
 PROCESS:
   1. split_topics on the user's query.
   2. For EACH topic: search_repos, then for EACH of the 5 repos call get_repo_stats and then score_repo (pass the topic).
+  2b. If the user says they are viewing a specific repo (owner/repo), ALSO call get_repo_stats and score_repo for that repo
+      (topic = its main topic) and compare it with the alternatives you found.
   3. For the top 3 repos of each topic (by score), call get_readme to judge learner-friendliness.
   4. Rank the 5 repos per topic by score. Pick one recommended repo per topic using the score AND the README.
      You MUST have read the README of any repo you recommend - if your pick is not one you read, call get_readme on it first.
@@ -61,8 +63,8 @@ IMPORTANT RULES:
 `;
 
 // ---------------------------------------------------------------- tools
-export function createTools({ githubToken = "", callLLM = null, onReport = () => {} } = {}) {
-  const progress = { topics: [], searched: {}, scored: new Set(), readmes: new Set(), saved: false };
+export function createTools({ githubToken = "", callLLM = null, onReport = () => {}, viewedRepo = "" } = {}) {
+  const progress = { topics: [], searched: {}, scored: new Set(), readmes: new Set(), saved: false, mustScore: viewedRepo };
   const statsCache = {};
 
   async function gh(url, accept = "application/vnd.github+json", raw = false) {
@@ -221,14 +223,15 @@ export function missingWork(progress) {
     if (!(t in progress.searched)) todo.push(`search_repos("${t}")`);
     else for (const r of progress.searched[t]) if (!progress.scored.has(r)) todo.push(`get_repo_stats + score_repo for ${r}`);
   }
+  if (progress.mustScore && !progress.scored.has(progress.mustScore)) todo.push(`get_repo_stats + score_repo for the repo the user is viewing: ${progress.mustScore}`);
   if (!progress.saved && !todo.length) todo.push("save_report");
   return todo.slice(0, 6).join("; ");
 }
 
 // ---------------------------------------------------------------- the agent loop
 // onEvent receives: {type:'iteration'|'llm'|'tool_call'|'tool_result'|'rejected'|'parse_error'|'answer'|'error', ...}
-export async function runAgent(query, { callLLM, onEvent = () => {}, githubToken = "", onReport = () => {}, maxIterations = 90, signal } = {}) {
-  const { tools, progress } = createTools({ githubToken, callLLM, onReport });
+export async function runAgent(query, { callLLM, onEvent = () => {}, githubToken = "", onReport = () => {}, maxIterations = 90, signal, viewedRepo = "" } = {}) {
+  const { tools, progress } = createTools({ githubToken, callLLM, onReport, viewedRepo });
   const messages = [{ role: "system", content: SYSTEM_PROMPT }, { role: "user", content: query }];
 
   for (let i = 1; i <= maxIterations; i++) {

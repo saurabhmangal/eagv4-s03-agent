@@ -7,6 +7,7 @@ const EXAMPLES = [
   "I want to know the repos that talk about retrieval augmented generation and vector databases. Also show me anything on LLM evaluation.",
 ];
 
+let viewed = null; // {full, description, topics} for the GitHub repo in the active tab
 let controller = null, iterations = 0, toolCalls = 0, reportName = "", reportText = "";
 
 // ---- settings (kept only in this browser's chrome.storage.local)
@@ -28,6 +29,37 @@ for (const q of EXAMPLES) {
   c.title = q; c.onclick = () => ($("query").value = q);
   $("chips").appendChild(c);
 }
+
+// ---- page awareness: detect the GitHub repo open in the active tab
+const NOT_OWNERS = new Set(["settings", "features", "topics", "orgs", "marketplace", "explore", "notifications", "login", "sponsors", "pulls", "issues", "new", "search", "trending", "collections", "about", "pricing"]);
+async function detectPage() {
+  try {
+    const [tab] = await chrome.tabs.query({ active: true, lastFocusedWindow: true });
+    const m = tab && tab.url && tab.url.match(/^https:\/\/github\.com\/([\w.-]+)\/([\w.-]+)/);
+    if (!m || NOT_OWNERS.has(m[1].toLowerCase())) { viewed = null; $("pageBar").hidden = true; return; }
+    const full = `${m[1]}/${m[2]}`;
+    if (viewed && viewed.full === full) return;
+    const headers = { Accept: "application/vnd.github+json" };
+    const { ghToken } = await chrome.storage.local.get("ghToken");
+    if (ghToken) headers.Authorization = `Bearer ${ghToken}`;
+    const res = await fetch(`https://api.github.com/repos/${full}`, { headers });
+    if (!res.ok) { viewed = null; $("pageBar").hidden = true; return; }
+    const r = await res.json();
+    viewed = { full: r.full_name, description: r.description || "", topics: r.topics || [] };
+    $("pageRepo").textContent = viewed.full;
+    $("pageBar").hidden = false;
+  } catch (e) { $("pageBar").hidden = true; }
+}
+$("usePage").onclick = () => {
+  if (!viewed) return;
+  const topics = viewed.topics.slice(0, 4).join(", ");
+  $("query").value =
+    `I am looking at the GitHub repo ${viewed.full}` + (viewed.description ? ` (${viewed.description})` : "") + `. ` +
+    `Which similar repos${topics ? ` on topics like ${topics}` : ""} are better for me to learn from as a beginner? Compare them with ${viewed.full}.`;
+};
+chrome.tabs.onActivated.addListener(detectPage);
+chrome.tabs.onUpdated.addListener((id, info) => { if (info.url || info.status === "complete") detectPage(); });
+detectPage();
 
 // ---- rendering the stream of agent events
 function add(cls, tag, html, extra = "") {
@@ -83,7 +115,7 @@ $("run").onclick = async () => {
   const callLLM = makeGeminiCaller({ apiKey, model: $("model").value.trim() || "gemini-3.1-flash-lite", signal: controller.signal });
   try {
     await runAgent(query, {
-      callLLM, onEvent, signal: controller.signal, githubToken: $("ghToken").value.trim(),
+      callLLM, onEvent, signal: controller.signal, viewedRepo: (viewed && query.includes(viewed.full)) ? viewed.full : "", githubToken: $("ghToken").value.trim(),
       onReport: (name, text) => { reportName = name; reportText = text; $("download").hidden = false; },
     });
   } catch (e) {

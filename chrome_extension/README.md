@@ -10,6 +10,9 @@ the **GitHub API**, shows every loop / tool call / tool result live, and ends wi
 4. **Settings**: paste your Gemini API key (stored only in this browser's `chrome.storage.local`). Optionally add a GitHub token (raises the API limit from 60 to 5000 requests/hour - recommended for the demo).
 5. Pick an example chip or type a query, press **Run agent**.
 
+## Page-aware
+Open any GitHub repo page: the panel shows "You are viewing owner/repo" with a **Use this page** button that builds a query from that repo (description + topics). The agent must also score the viewed repo and compare it with the alternatives it finds. Needs the `tabs` permission (to read the active tab URL); nothing is read from the page itself - repo details come from the GitHub API.
+
 ## What you see
 `Loop 1` -> LLM reply -> **Tool call** `split_topics(...)` -> **Tool result** -> `Loop 2` -> ... -> **Guard** (rejects answers
 until every topic is searched and every repo scored) -> **Final answer** + *Download report*.
