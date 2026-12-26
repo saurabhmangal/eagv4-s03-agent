@@ -1,5 +1,7 @@
 # EAG V4 - Session 3: GitHub Topic Scout Agent
 
+**Demo video (YouTube): https://youtu.be/nklxQuDYXaY**
+
 ## Assignment (from class, 2026-12-19)
 Build an **agentic** app/plug-in: it must do what an LLM can't alone (live data, exact maths, multi-step research),
 and the LLM must run **in a loop at least 3 times** before answering (fewer = score 0). Submit YouTube video + GitHub link.
